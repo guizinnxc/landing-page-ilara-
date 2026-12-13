@@ -1,0 +1,5 @@
+[
+  { "check": "section-gaps", "target": "section.hero.hero--split / section#fgts", "reason": "at 390 every section after the hero holds two phone screens with its content at the top, while the one-screen hero ends at its foot by rule (layout-v4.md section 3); this one gap is short by construction, not by spacing" },
+  { "check": "forms", "target": "form#pre-form", "reason": "the brief asks for one question per step: the checker submits at step 1 with the later questions unanswered, so the form shows the next question; filled in, it sends by a native GET to wa.me in a new tab (verified in the browser: only the message goes in the address)" },
+  { "check": "section-air", "target": "section#situacoes / section#pre-atendimento", "reason": "at 390 the situations list and its photograph run 1.2 phone screens, so the section holds two and its foot is air; cutting the photograph would break the page's own rule that the phone keeps the desktop's photographs" }
+]

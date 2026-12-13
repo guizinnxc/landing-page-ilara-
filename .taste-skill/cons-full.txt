@@ -1,0 +1,212 @@
+consistency  C:\Users\Guilherme\Claude Code\Landing page ilara neves\index.html
+
+1440x900  10 screens  1 FAIL  13 WARN
+  FAIL forms           form#pre-form  "Etapa 1 de 6 Você ainda trabalha na empr"
+       the form sends nothing when submitted: its submit handler sends no request and opens no mail (it only changes its own text)  [1440-07-forms.jpg]
+       fix: give the form an action that sends the request (an endpoint, or a mailto) and confirm it on the page
+  WARN no-visual       section#pre-atendimento  "Vamos entender melhor sua situação?"
+       pictures, effects and mocks cover 15% of this section; a feature section needs a visual (about 25% or more)  [1440-08-no-visual.jpg]
+       fix: give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits
+  WARN cta             section#extrato  "Como consultar o extrato do FGTS"
+       a section over 1.5 screens long with no link or button in it  [1440-06-cta.jpg]
+       fix: add the action: a button in the hero, one on every priced item, one in the closing section
+  WARN copy-headings   h2#pre-h  "Vamos entender melhor sua situação?"
+       "Vamos entender melhor sua situação?" names no product, part, place or section (the one brand line a page may have)  [1440-09-copy-headings.jpg]
+       fix: name the thing in every heading: the product, a part, the place or a section noun
+  WARN copy-buttons    header.nav > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary  "Fazer o pré-atendimento"
+       "Fazer o pré-atendimento" does not start with a verb (book, buy, try, start, get, see...) (and 1 more like it: "Continuar")  [1440-01-copy-buttons.jpg]
+       fix: label buttons with a verb and what the visitor gets ("Book a room", "Start free trial")
+  WARN section-gaps    main#top > section.hero.hero--split / section#fgts
+       178px between these sections, -41% against the median 301px  [1440-03-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN section-gaps    section#fgts / section#extrato
+       uneven space at the edge of a band: 193px outside its edge, 114px inside it (the space on either side of a change of ground reads as one gap only when the two match)  [1440-05-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN section-gaps    section#pre-atendimento / footer#contact
+       uneven space at the edge of a band: 114px outside its edge, 180px inside it (the space on either side of a change of ground reads as one gap only when the two match)  [1440-10-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN photo-credit    (the page text)
+       1 library source (wikimedia): the page credits wikimedia; confirm each shows the client's own product, place or people
+       fix: confirm the library photograph shows the client's own product, place or people; otherwise replace it
+  WARN nav-labels      header.nav > div.wrap.nav__bar > a.nav__logo  "Ilara Neves"
+       "Ilara Neves" opens a section headed "Seu FGTS está sendo depositado corretamente?"  [1440-02-nav-labels.jpg]
+       fix: name each nav link after the heading of the section it opens
+  WARN nav-labels      div.nav__menu > div.wrap.grid > div.menu-col.span-3:nth-of-type(2) > a:nth-of-type(2)  "Pré-atendimentoSeis perguntas rápidas"
+       "Pré-atendimentoSeis perguntas rápidas" opens a section headed "Vamos entender melhor sua situação?"
+       fix: name each nav link after the heading of the section it opens
+  WARN nav-current     header.nav
+       the nav stays on screen with 4 links to the page's sections, but never marks the one you are in (no link changes as the page scrolls)  [1440-04-nav-current.jpg]
+       fix: mark the link of the section on screen (a colour, a weight or a line under it) as the visitor scrolls
+  WARN skip-link       header.nav > div.wrap.nav__bar > a.skip-link:nth-of-type(1)  "Pular para o conteúdo"
+       the first Tab stop is "Pular para o conteúdo", not a skip link: a keyboard user tabs through the whole nav on every visit
+       fix: add the starter's skip link as the header's first child: <a class="skip-link" href="#top">Skip to content</a>
+  WARN action-repeat   header.nav > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary  "fazer o pré-atendimento"
+       "fazer o pré-atendimento" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it  [1440-11-action-repeat.jpg]
+       fix: show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once
+
+1024x768  10 screens  1 FAIL  8 WARN
+  FAIL no-visual       section#pre-atendimento  "Vamos entender melhor sua situação?"
+       pictures, effects and mocks cover 13% of this section; a feature section needs a visual (about 25% or more)  [1024-07-no-visual.jpg]
+       fix: give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits
+  WARN no-visual       section#fgts  "O FGTS e os depósitos mensais"
+       pictures, effects and mocks cover 23% of this section; a feature section needs a visual (about 25% or more)  [1024-02-no-visual.jpg]
+       fix: give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits
+  WARN no-visual       section#situacoes  "Situações do FGTS que merecem atenção"
+       pictures, effects and mocks cover 20% of this section; a feature section needs a visual (about 25% or more)  [1024-05-no-visual.jpg]
+       fix: give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits
+  WARN cta             section#extrato  "Como consultar o extrato do FGTS"
+       a section over 1.5 screens long with no link or button in it  [1024-04-cta.jpg]
+       fix: add the action: a button in the hero, one on every priced item, one in the closing section
+  WARN section-gaps    section#pre-atendimento / footer#contact
+       uneven space at the edge of a band: 115px outside its edge, 72px inside it (the space on either side of a change of ground reads as one gap only when the two match)  [1024-08-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN orphan          div.wrap.grid > div.span-5 > ul.pre__facts > li:nth-of-type(1)  "Seis etapas curtas, uma pergunta por vez"
+       its last line holds only "vez"  [1024-06-orphan.jpg]
+       fix: rebalance the text (text-wrap: pretty, or a shorter line) so the last line holds more than one short word
+  WARN copy-length     h1#hero-h  "Seu FGTS está sendo depositado corretame"
+       a headline of 6 words on 4 lines at 62.9px: a paragraph set in display type  [1024-01-copy-length.jpg]
+       fix: cut the heading to one short line (2 to 12 words) and move the rest into the text under it
+  WARN nav-current     header.nav
+       the nav stays on screen with 4 links to the page's sections, but never marks the one you are in (no link changes as the page scrolls)  [1024-03-nav-current.jpg]
+       fix: mark the link of the section on screen (a colour, a weight or a line under it) as the visitor scrolls
+  WARN action-repeat   header.nav > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary  "fazer o pré-atendimento"
+       "fazer o pré-atendimento" shows 2 times on the first screen at 1024px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it  [1024-09-action-repeat.jpg]
+       fix: show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once
+
+820x1180  9 screens  0 FAIL  10 WARN
+  WARN no-visual       section#pre-atendimento  "Vamos entender melhor sua situação?"
+       pictures, effects and mocks cover 19% of this section; a feature section needs a visual (about 25% or more)  [820-05-no-visual.jpg]
+       fix: give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits
+  WARN section-gaps    main#top > section.hero.hero--split / section#fgts
+       180px between these sections, -50% against the median 360px  [820-01-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN section-gaps    section#pre-atendimento / footer#contact
+       538px between these sections, +49% against the median 360px of gaps at a change of ground  [820-06-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN section-gaps    section#fgts / section#extrato
+       uneven space at the edge of a band: 243px outside its edge, 116px inside it (the space on either side of a change of ground reads as one gap only when the two match)  [820-03-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN section-gaps    section#situacoes / section#pre-atendimento
+       uneven space at the edge of a band: 244px outside its edge, 116px inside it (the space on either side of a change of ground reads as one gap only when the two match)  [820-04-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN section-gaps    section#pre-atendimento / footer#contact
+       uneven space at the edge of a band: 116px outside its edge, 422px inside it (the space on either side of a change of ground reads as one gap only when the two match)  [820-07-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN proximity       section#fgts > div.wrap.grid > div.frame.frame--photo  "O FGTS e os depósitos mensais O Fundo de"
+       stacked at this width, the visual starts 21px under the text and buttons above it ("O FGTS e os depósitos mensais "): it reads glued to them  [820-02-proximity.jpg]
+       fix: give the stacked split the section's own gap between text and visual (40px or more on a phone)
+  WARN orphan          div.wrap.grid > div.span-5 > ul.pre__facts > li:nth-of-type(1)  "Seis etapas curtas, uma pergunta por vez"
+       its last line holds only "vez"  [820-08-orphan.jpg]
+       fix: rebalance the text (text-wrap: pretty, or a shorter line) so the last line holds more than one short word
+  WARN empty-area      footer#contact  "Pré-atendimento sobre o FGTS"
+       42% of the section is empty: 320px of empty rows between its content, 10% beside content that covers under half the container, in its 988px of rows (WARN over 35%, FAIL over 50%)  [820-09-empty-area.jpg]
+       fix: fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)
+  WARN section-air     section#pre-atendimento  "Vamos entender melhor sua situação? Resp"
+       the content fills 54.4% of the section's height (642 of 1180px): 55% or more (40% WARN) (SR-3)  [820-rhythm-01-section-air.jpg]
+       fix: fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block
+
+768x1024  9 screens  2 FAIL  4 WARN
+  FAIL button-styles   footer#contact > div.wrap > div.closing__cta.close--type > a.btn.btn--primary  "Fazer o pré-atendimento"
+       one button style (soft, fill #713b28) in 2 heights: 44, 64px ("Fazer o pré-atendimento" 64px, "Fazer o pré-atendimento" 44px)  [768-05-button-styles.jpg]
+       fix: one primary and one secondary button: one shape, one height per size, one label size
+  FAIL same-action     header.nav > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary  "Fazer o pré-atendimento"
+       "Fazer o pré-atendimento" appears 3 times in different looks: 44px and 64px tall, labels at 16px and 21px  [768-01-same-action.jpg]
+       fix: draw one action the same way everywhere (only the nav copy may be one size smaller)
+  WARN no-visual       section#pre-atendimento  "Vamos entender melhor sua situação?"
+       pictures, effects and mocks cover 19% of this section; a feature section needs a visual (about 25% or more)  [768-03-no-visual.jpg]
+       fix: give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits
+  WARN section-gaps    section#pre-atendimento / footer#contact
+       299px between these sections, +32% against the median 227px of gaps at a change of ground  [768-06-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN proximity       section#fgts > div.wrap.grid > div.frame.frame--photo  "O FGTS e os depósitos mensais O Fundo de"
+       stacked at this width, the visual starts 21px under the text and buttons above it ("O FGTS e os depósitos mensais "): it reads glued to them  [768-02-proximity.jpg]
+       fix: give the stacked split the section's own gap between text and visual (40px or more on a phone)
+  WARN orphan          div.wrap.grid > div.span-5 > ul.pre__facts > li:nth-of-type(1)  "Seis etapas curtas, uma pergunta por vez"
+       its last line holds only "vez"  [768-04-orphan.jpg]
+       fix: rebalance the text (text-wrap: pretty, or a shorter line) so the last line holds more than one short word
+
+390x844  14 screens  3 FAIL  6 WARN
+  FAIL section-gaps    main#top > section.hero.hero--split / section#fgts
+       116px between these sections, -82% against the median 644px  [390-01-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN no-visual       section#pre-atendimento  "Vamos entender melhor sua situação?"
+       pictures, effects and mocks cover 25% of this section; a feature section needs a visual (about 25% or more)  [390-05-no-visual.jpg]
+       fix: give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits
+  WARN cta             section#extrato  "Como consultar o extrato do FGTS"
+       a section over 1.5 screens long with no link or button in it  [390-02-cta.jpg]
+       fix: add the action: a button in the hero, one on every priced item, one in the closing section
+  WARN cta             section#situacoes  "Situações do FGTS que merecem atenção"
+       a section over 1.5 screens long with no link or button in it  [390-03-cta.jpg]
+       fix: add the action: a button in the hero, one on every priced item, one in the closing section
+  WARN orphan          div.wrap.grid > div.span-5 > ul.pre__facts > li:nth-of-type(1)  "Seis etapas curtas, uma pergunta por vez"
+       its last line holds only "vez"  [390-04-orphan.jpg]
+       fix: rebalance the text (text-wrap: pretty, or a shorter line) so the last line holds more than one short word
+  WARN empty-area      footer#contact  "Pré-atendimento sobre o FGTS"
+       39% of the section is empty: 544px of empty rows between its content, 3% beside content that covers under half the container, in its 1491px of rows (WARN over 35%, FAIL over 50%)  [390-06-empty-area.jpg]
+       fix: fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)
+  FAIL section-air     section#situacoes / section#pre-atendimento
+       678px of air between the content of these two sections: 112-420px (56-560px WARN) (SR-3)  [390-rhythm-01-section-air.jpg]
+       fix: keep 128-480px of air between the content of neighbouring sections (112-420px on a phone): the sections' padding (--padt, --padb)
+  FAIL container-edges form#pre-form > fieldset.pre-step:nth-of-type(1) > label.pre-opt:nth-of-type(1)  "Sim, ainda trabalho"
+       2 text blocks start on a left line at x 346, 322px from the container's left: text starts on the container's left, or on one split line (x 177, 207, 238) (also "Não, já saí") (SR-6)  [390-rhythm-02-container-edges.jpg]
+       fix: start the text on the container's left, or on the one split line every split shares
+  WARN container-edges div.wrap.mo-pc__grid > div.mo-pc__text > ol.mo-pc__steps > li.mo-pc__step:nth-of-type(1)  "Instale o aplicativo FGTS O aplicativo o"
+       12 text blocks start on a left line at x 50, 26px from the container's left: text starts on the container's left, or on one split line (x 177, 207, 238) (also "Instale o aplicativo FGTS", "O aplicativo oficial da Caixa é ", "O aplicativo oficial da Caixa é ") (it is in a scroll scene: told as a WARN) (SR-6)  [390-rhythm-03-container-edges.jpg]
+       fix: start the text on the container's left, or on the one split line every split shares
+
+first screen at 1280, 1152, 896  0 FAIL  0 WARN
+
+the page at 320x640, walked for what runs past the screen's edge  0 FAIL
+
+checks
+  PASS assets                 PASS shader-lint            PASS gl-fallback            
+  PASS empty-visual           PASS hero-fill              PASS flush                  
+  PASS placeholder            PASS sample-label           PASS caption                
+  PASS credit-wall            PASS nav                    PASS nav-covers             
+  PASS spill                  PASS off-viewport           PASS fold-card              
+  PASS hover-spill            PASS overlap-text           PASS collide                
+  PASS tap-size               PASS row-gap                PASS cut-text               
+  PASS fold-cut               PASS marquee                PASS scroll-linked          
+  PASS scroll-reveal          PASS pinned                 PASS loop-pause             
+  PASS reduced-motion         PASS hidden-content         PASS webgl                  
+  FAIL no-visual              PASS text-only              PASS card-visual            
+  PASS hidden-visual          PASS card-family            PASS card-layout            
+  PASS nesting                PASS effect-repeat          PASS ui-fit                 
+  PASS ui-centre              PASS dark-ground            FAIL button-styles          
+  PASS button-shape           FAIL same-action            PASS button-picture         
+  WARN cta                    PASS pricing-tiers          PASS copy-headline          
+  PASS copy-fact              WARN copy-headings          WARN copy-buttons           
+  PASS copy-actions           PASS heading-scale          PASS stagger                
+  PASS top-stagger            PASS off-grid               PASS col-edge               
+  PASS right-edge             PASS centre-axis            PASS tilt                   
+  PASS contrast               PASS text-contrast          PASS body-size              
+  PASS busy-ground            FAIL section-gaps           WARN proximity              
+  PASS hole                   PASS links                  FAIL forms                  
+  PASS photo-upscale          PASS photo-set              WARN photo-credit           
+  PASS nav-family             WARN nav-labels             PASS link-styles            
+  PASS heading-align          PASS label-centre           PASS fake-button            
+  PASS stranded-action        WARN orphan                 PASS unit-break             
+  PASS tab-wrap               PASS effects-fit            PASS fade-cut               
+  PASS photo-weight           WARN copy-length            WARN nav-current            
+  PASS progress-bar           PASS photo-repeat           PASS button-contrast        
+  PASS photo-print            PASS grounds                PASS split-align            
+  PASS fact-agree             PASS fold-action            PASS action-count           
+  PASS one-screen             PASS hover                  PASS hover-move             
+  PASS product-shown          PASS same-object            PASS font-load              
+  PASS visual-caption         PASS visual-empty           PASS effect-kind            
+  PASS hero-enter             PASS moment-none            PASS street-number          
+  PASS postcode               PASS coordinates            PASS company-number         
+  PASS phone-number           PASS hero-screen            PASS section-height         
+  FAIL section-air            PASS one-section            PASS one-heading            
+  FAIL container-edges        PASS row-lines              PASS split-pair             
+  PASS motion-layer           PASS count-text             PASS loop-cycle             
+  PASS section-tile           WARN empty-area             PASS a11y-name              
+  PASS img-alt                PASS field-label            PASS heading-order          
+  PASS tabindex               PASS focus-ring             PASS focus-visible          
+  PASS focus-hidden           WARN skip-link              PASS menu-toggle            
+  PASS lang                   PASS page-meta              PASS share-meta             
+  WARN action-repeat          PASS map-link               PASS open-now               
+  PASS assumed                PASS run-on                 PASS form-fields            
+  PASS form-send              
+
+total  7 FAIL  41 WARN  (crops and report.json in C:\Users\Guilherme\Claude Code\Landing page ilara neves\.taste-skill\consistency)

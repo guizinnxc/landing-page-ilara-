@@ -1,0 +1,113 @@
+/* Hallmark · component: button · genre: editorial · theme: the project's own (DESIGN.md, Ilara Neves Advocacia) · states: 8 · contrast: pass · v2.0.0 */
+/* critique: sober copper and brown, a fill that only darkens, no shine, gradient or shadow; every label 5.2:1 or more in every state, disabled included */
+/* answered: error and success belong to the form, not the button (the pre-form shows them under its fields); "enviando" is a colour change and a still hourglass, no spinner, at the client's ask for colour-only motion */
+
+/* ---------------------------------------------------------------- tokens (DESIGN.md colours; Manrope 600 for buttons) */
+:root {
+  --btn-font: "Manrope", "Inter", system-ui, sans-serif;
+  --btn-weight: 600;
+  --btn-size: 16px;
+  --btn-height: 48px;
+  --btn-pad-x: 24px;
+  --btn-gap: 10px;
+  --btn-radius: 8px;
+  --btn-icon: 20px;
+  --btn-dur: 150ms;
+
+  /* primary: cobre 600 with creme 50 text (5.57:1), darkening on hover (6.84:1) and press (8.20:1) */
+  --btn-primary-bg: #8c5230;
+  --btn-primary-ink: #f7f1ea;
+  --btn-primary-bg-hover: #7a4629;
+  --btn-primary-bg-active: #6a3c22;
+  --btn-primary-bg-disabled: #e4d7c9;
+  --btn-primary-ink-disabled: #5e4a40;          /* 5.88:1 on its fill */
+  --btn-primary-line-disabled: #b9a697;
+
+  /* secondary on the creme: a 1px cobre outline, cobre text (5.57:1 on creme 50, 5.21:1 on creme 100) */
+  --btn-secondary-ink: #8c5230;
+  --btn-secondary-line: #8c5230;
+  --btn-secondary-bg-hover: #efe3d5;
+  --btn-secondary-ink-hover: #6e3e23;            /* 6.99:1 */
+  --btn-secondary-bg-active: #e6d6c5;
+  --btn-secondary-ink-active: #5e3420;           /* 7.44:1 */
+  --btn-secondary-ink-disabled: #6b5a50;         /* 5.85:1 */
+  --btn-secondary-line-disabled: #b9a697;
+
+  /* secondary on the marrom 900: a cobre 400 outline and text (5.64:1), cobre 200 on marrom 800 when hovered (7.30:1) */
+  --btn-dark-ink: #c27a4a;
+  --btn-dark-line: #c27a4a;
+  --btn-dark-bg-hover: #2e1b15;
+  --btn-dark-ink-hover: #d9a273;
+  --btn-dark-bg-active: #3a2219;
+  --btn-dark-ink-active: #e6bd95;                /* 8.49:1 */
+  --btn-dark-ink-disabled: #a08b7e;              /* 5.93:1 */
+  --btn-dark-line-disabled: #5a463b;
+  --btn-primary-bg-disabled-dark: #2e1b15;       /* the primary, disabled on the marrom: a dimmer marrom, not a bright creme */
+  --btn-primary-ink-disabled-dark: #b8a293;
+
+  /* the keyboard ring: marrom 900 on the creme (17:1), cobre 400 on the marrom (5.64:1) */
+  --btn-focus: #1a0b07;
+  --btn-focus-on-dark: #c27a4a;
+}
+
+/* ---------------------------------------------------------------- the button */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--btn-gap);
+  min-height: var(--btn-height); padding: 0 var(--btn-pad-x);
+  border: 1px solid transparent; border-radius: var(--btn-radius);
+  font: var(--btn-weight) var(--btn-size)/1 var(--btn-font); letter-spacing: 0;
+  white-space: nowrap; text-decoration: none; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; user-select: none;
+  transition: background-color var(--btn-dur) ease-out, color var(--btn-dur) ease-out, border-color var(--btn-dur) ease-out;
+}
+.btn__icon { flex: none; width: var(--btn-icon); height: var(--btn-icon); }
+.btn__icon--busy { display: none; }
+
+/* the ring appears at once (never animated), outside the fill so it reads on any ground */
+.btn:focus-visible, .btn.is-focus { outline: 2px solid var(--btn-focus); outline-offset: 3px; transition: none; }
+.btn:focus:not(:focus-visible) { outline: none; }
+
+/* disabled: muted, still legible (the client asked for 4.5:1 in every state) */
+.btn:disabled, .btn[aria-disabled="true"]:not([aria-busy="true"]), .btn.is-disabled { cursor: not-allowed; }
+
+/* sending: the label says it, the colour holds pressed, a still hourglass replaces the icon */
+.btn[aria-busy="true"], .btn.is-busy { cursor: progress; }
+.btn[aria-busy="true"] .btn__icon--idle, .btn.is-busy .btn__icon--idle { display: none; }
+.btn[aria-busy="true"] .btn__icon--busy, .btn.is-busy .btn__icon--busy { display: block; }
+
+/* ---------------------------------------------------------------- primary */
+.btn--primary { background: var(--btn-primary-bg); color: var(--btn-primary-ink); border-color: var(--btn-primary-bg); }
+.btn--primary:hover, .btn--primary.is-hover { background: var(--btn-primary-bg-hover); border-color: var(--btn-primary-bg-hover); }
+.btn--primary:active, .btn--primary.is-active,
+.btn--primary[aria-busy="true"], .btn--primary.is-busy { background: var(--btn-primary-bg-active); border-color: var(--btn-primary-bg-active); }
+.btn--primary:disabled, .btn--primary[aria-disabled="true"]:not([aria-busy="true"]), .btn--primary.is-disabled {
+  background: var(--btn-primary-bg-disabled); color: var(--btn-primary-ink-disabled); border-color: var(--btn-primary-line-disabled); }
+
+/* ---------------------------------------------------------------- secondary, on the creme */
+.btn--secondary { background: transparent; color: var(--btn-secondary-ink); border-color: var(--btn-secondary-line); }
+.btn--secondary:hover, .btn--secondary.is-hover,
+.btn--secondary[aria-busy="true"], .btn--secondary.is-busy { background: var(--btn-secondary-bg-hover); color: var(--btn-secondary-ink-hover); }
+.btn--secondary:active, .btn--secondary.is-active { background: var(--btn-secondary-bg-active); color: var(--btn-secondary-ink-active); }
+.btn--secondary:disabled, .btn--secondary[aria-disabled="true"]:not([aria-busy="true"]), .btn--secondary.is-disabled {
+  background: transparent; color: var(--btn-secondary-ink-disabled); border-color: var(--btn-secondary-line-disabled); border-style: dashed; }
+
+/* ---------------------------------------------------------------- secondary, on the marrom */
+.btn--on-dark { background: transparent; color: var(--btn-dark-ink); border-color: var(--btn-dark-line); }
+.btn--on-dark:hover, .btn--on-dark.is-hover,
+.btn--on-dark[aria-busy="true"], .btn--on-dark.is-busy { background: var(--btn-dark-bg-hover); color: var(--btn-dark-ink-hover); border-color: var(--btn-dark-ink-hover); }
+.btn--on-dark:active, .btn--on-dark.is-active { background: var(--btn-dark-bg-active); color: var(--btn-dark-ink-active); border-color: var(--btn-dark-ink-active); }
+.btn--on-dark:focus-visible, .btn--on-dark.is-focus { outline-color: var(--btn-focus-on-dark); }
+.btn--on-dark:disabled, .btn--on-dark[aria-disabled="true"]:not([aria-busy="true"]), .btn--on-dark.is-disabled {
+  background: transparent; color: var(--btn-dark-ink-disabled); border-color: var(--btn-dark-line-disabled); border-style: dashed; }
+
+/* on the marrom, a disabled primary steps back into the ground instead of lighting up */
+.on-dark .btn--primary:disabled, .on-dark .btn--primary[aria-disabled="true"]:not([aria-busy="true"]), .on-dark .btn--primary.is-disabled {
+  background: var(--btn-primary-bg-disabled-dark); color: var(--btn-primary-ink-disabled-dark); border-color: var(--btn-dark-line-disabled); border-style: dashed; }
+
+/* on the marrom, the primary's ring turns cobre 400 too */
+.on-dark .btn--primary:focus-visible, .on-dark .btn--primary.is-focus { outline-color: var(--btn-focus-on-dark); }
+
+/* ---------------------------------------------------------------- reduced motion: the colour simply changes */
+@media (prefers-reduced-motion: reduce) {
+  .btn { transition: none; }
+}

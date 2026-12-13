@@ -1,0 +1,110 @@
+/* Hallmark · component: button, 3 directions · genre: editorial · theme: custom from DESIGN.md (Ilara Neves Advocacia) · states: hover, active, focus-visible, disabled · contrast: pass · v2.0.0 */
+/* critique: three answers to one brief, each from the monogram: A writes the action like a signed letter, B stamps it like a seal, C frames it in the I's double hairline; none is the old 8px copper slab */
+/* answered: no theme dealt, the client fixed the palette (DESIGN.md) and asked for custom directions; faces stay the page's two, Playfair Display and Inter */
+
+/* ---------------------------------------------------------------- tokens (DESIGN.md) */
+:root {
+  --dr-cobre: #8c5230;
+  --dr-cobre-escuro: #7a4629;
+  --dr-cobre-tinta: #6e3e23;
+  --dr-cobre-claro: #c27a4a;
+  --dr-cobre-200: #d9a273;
+  --dr-marrom: #1a0b07;
+  --dr-marrom-800: #2e1b15;
+  --dr-creme: #f7f1ea;
+  --dr-creme-100: #f3e9df;
+  --dr-creme-tint: #efe3d5;
+  --dr-creme-press: #e8d9c8;
+  --dr-linha: #cdb7a3;
+  --dr-serif: "Playfair Display", Georgia, serif;
+  --dr-sans: "Inter", system-ui, sans-serif;
+  --dr-dur: 180ms;
+  --dr-ease: cubic-bezier(.16, 1, .3, 1);
+}
+
+/* the shared base: a 48px floor, one line, a ring that appears at once */
+.bta, .btb, .btc { box-sizing: border-box;
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px;
+  white-space: nowrap; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.bta:focus-visible, .btb:focus-visible, .btc:focus-visible,
+.bta.is-focus, .btb.is-focus, .btc.is-focus { outline: 2px solid var(--dr-marrom); outline-offset: 4px; transition: none; }
+.escuro :is(.bta, .btb, .btc):focus-visible, .escuro :is(.bta, .btb, .btc).is-focus { outline-color: var(--dr-cobre-claro); }
+.bta:focus:not(:focus-visible), .btb:focus:not(:focus-visible), .btc:focus:not(:focus-visible) { outline: none; }
+.dr-ic { flex: none; width: 20px; height: 20px; }
+
+/* ================================================================ A. Editorial
+   The action written like a line in a letter: the display serif, a hairline under it, an arrow that steps
+   forward on hover. No box at all; the hairline is the button. */
+.bta {
+  gap: 12px; padding: 12px 0; background: none; border: 0; border-radius: 0;
+  font: 500 20px/1.2 var(--dr-serif); letter-spacing: -0.005em; color: var(--dr-marrom);
+  box-shadow: inset 0 -1px 0 var(--dr-cobre);
+  transition: color var(--dr-dur) var(--dr-ease), box-shadow var(--dr-dur) var(--dr-ease);
+}
+.bta .dr-seta { width: 18px; height: 18px; color: var(--dr-cobre); transition: transform var(--dr-dur) var(--dr-ease); }
+.bta:hover, .bta.is-hover { color: var(--dr-cobre); box-shadow: inset 0 -2px 0 var(--dr-cobre); }
+.bta:hover .dr-seta, .bta.is-hover .dr-seta { transform: translateX(6px); }
+.bta:active, .bta.is-active { color: var(--dr-cobre-tinta); }
+.bta--sec { font: 500 17px/1.2 var(--dr-sans); color: var(--dr-cobre); box-shadow: inset 0 -1px 0 var(--dr-linha); }
+.bta--sec:hover, .bta--sec.is-hover { color: var(--dr-cobre-tinta); box-shadow: inset 0 -1px 0 var(--dr-cobre); }
+.escuro .bta { color: var(--dr-creme); box-shadow: inset 0 -1px 0 var(--dr-cobre-claro); }
+.escuro .bta .dr-seta { color: var(--dr-cobre-claro); }
+.escuro .bta:hover, .escuro .bta.is-hover { color: var(--dr-cobre-claro); box-shadow: inset 0 -2px 0 var(--dr-cobre-claro); }
+.escuro .bta--sec { color: var(--dr-cobre-200); box-shadow: inset 0 -1px 0 var(--dr-cobre-tinta); }
+.escuro .bta--sec:hover, .escuro .bta--sec.is-hover { color: var(--dr-creme); box-shadow: inset 0 -1px 0 var(--dr-cobre-claro); }
+
+/* ================================================================ B. Selo
+   The action stamped like a seal: a round copper seal carrying the WhatsApp mark, the words beside it on a
+   marrom pill. The seal is the one round thing on the page, after the logo's round strokes. */
+.btb {
+  gap: 12px; min-height: 56px; padding: 4px 24px 4px 4px; border: 1px solid var(--dr-marrom); border-radius: 999px;
+  background: var(--dr-marrom); color: var(--dr-creme); font: 600 16px/1 var(--dr-sans);
+  transition: background-color var(--dr-dur) var(--dr-ease), color var(--dr-dur) var(--dr-ease), border-color var(--dr-dur) var(--dr-ease);
+}
+.btb__selo {
+  display: grid; place-items: center; width: 48px; height: 48px; flex: none; border-radius: 50%;
+  background: var(--dr-cobre); color: var(--dr-creme); box-shadow: inset 0 0 0 1px var(--dr-cobre);
+  transition: background-color var(--dr-dur) var(--dr-ease), color var(--dr-dur) var(--dr-ease);
+}
+.btb:hover, .btb.is-hover { background: var(--dr-marrom-800); border-color: var(--dr-marrom-800); }
+.btb:hover .btb__selo, .btb.is-hover .btb__selo { background: var(--dr-cobre-claro); color: var(--dr-marrom); }
+.btb:active, .btb.is-active { background: var(--dr-marrom); }
+.btb--sec { background: transparent; color: var(--dr-marrom); }
+.btb--sec .btb__selo { background: transparent; color: var(--dr-cobre); box-shadow: inset 0 0 0 1px var(--dr-cobre); }
+.btb--sec:hover, .btb--sec.is-hover { background: var(--dr-creme-tint); border-color: var(--dr-marrom); }
+.btb--sec:hover .btb__selo, .btb--sec.is-hover .btb__selo { background: var(--dr-cobre); color: var(--dr-creme); }
+.escuro .btb { background: var(--dr-creme); border-color: var(--dr-creme); color: var(--dr-marrom); }
+.escuro .btb:hover, .escuro .btb.is-hover { background: var(--dr-creme-press); border-color: var(--dr-creme-press); }
+.escuro .btb--sec { background: transparent; border-color: var(--dr-cobre-claro); color: var(--dr-creme); }
+.escuro .btb--sec .btb__selo { color: var(--dr-cobre-claro); box-shadow: inset 0 0 0 1px var(--dr-cobre-claro); }
+.escuro .btb--sec:hover, .escuro .btb--sec.is-hover { background: var(--dr-marrom-800); border-color: var(--dr-cobre-claro); }
+.escuro .btb--sec:hover .btb__selo, .escuro .btb--sec.is-hover .btb__selo { background: var(--dr-cobre-claro); color: var(--dr-marrom); }
+
+/* ================================================================ C. Clássico refinado
+   The action framed in the I's double hairline: square corners, an outer line and an inner one 4px in, the
+   display serif inside. The inner line draws in on hover, like a serif closing. */
+.btc {
+  position: relative; isolation: isolate; gap: 12px; min-height: 52px; padding: 0 32px; border: 1px solid var(--dr-cobre); border-radius: 0;
+  background: var(--dr-cobre); color: var(--dr-creme); font: 500 18px/1 var(--dr-serif); letter-spacing: 0;
+  transition: background-color var(--dr-dur) var(--dr-ease), color var(--dr-dur) var(--dr-ease);
+}
+.btc::before { content: ""; position: absolute; inset: 4px; z-index: -1; border: 1px solid var(--dr-cobre-200); pointer-events: none;
+  opacity: .7; transform: scale(.985); transition: opacity var(--dr-dur) var(--dr-ease), transform var(--dr-dur) var(--dr-ease); }
+.btc:hover, .btc.is-hover { background: var(--dr-cobre-escuro); }
+.btc:hover::before, .btc.is-hover::before { opacity: 1; transform: none; }
+.btc:active, .btc.is-active { background: var(--dr-cobre-tinta); }
+.btc--sec { background: transparent; color: var(--dr-cobre); }
+.btc--sec::before { border-color: var(--dr-cobre); opacity: .45; }
+.btc--sec:hover, .btc--sec.is-hover { background: var(--dr-creme-tint); color: var(--dr-cobre-tinta); }
+.escuro .btc { border-color: var(--dr-cobre-claro); }
+.escuro .btc--sec { background: transparent; border-color: var(--dr-cobre-claro); color: var(--dr-cobre-200); }
+.escuro .btc--sec::before { border-color: var(--dr-cobre-claro); opacity: .45; }
+.escuro .btc--sec:hover, .escuro .btc--sec.is-hover { background: var(--dr-marrom-800); color: var(--dr-creme-100); }
+
+/* ---------------------------------------------------------------- reduced motion: colours change, nothing moves */
+@media (prefers-reduced-motion: reduce) {
+  .bta, .btb, .btc, .btb__selo, .btc::before, .bta .dr-seta { transition: none; }
+  .bta:hover .dr-seta, .bta.is-hover .dr-seta { transform: none; }
+  .btc::before { transform: none; }
+}

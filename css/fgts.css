@@ -1,0 +1,409 @@
+/* Page CSS for the FGTS landing page: only what the kit lacks.
+   The pre-form's steps (one question at a time), its answer rows and its confirmation panel. */
+
+.fgts__more { margin-top: var(--s-6); }
+
+/* the three facts beside the form: a copper hairline before each line (DESIGN.md: copper is a line, never a surface) */
+.pre__facts { list-style: none; margin: var(--s-6) 0 0; padding: 0; display: grid; gap: var(--s-4); }
+.pre__facts li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: var(--s-3); align-items: baseline; font-size: var(--t-body); line-height: 1.5; }
+.pre__facts li::before { content: ""; width: 24px; height: 1px; background: var(--cobre); transform: translateY(-4px); }
+
+/* the form and its confirmation share one panel on the section's surface, 48px in (sections-library: booking-form) */
+.pre-form, .pre-done { background: var(--surface); border-radius: var(--r-lg); padding: var(--s-7); }
+.pre-form { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); }
+@media (max-width: 639px) { .pre-form, .pre-done { padding: var(--s-5); } }
+
+.pre-form__progress { display: grid; gap: var(--s-3); }
+.pre-form__progress[hidden] { display: none; }
+.pre-form__progress p { margin: 0; color: var(--muted); font-weight: 500; }
+.pre-form__bar { height: 4px; border-radius: 2px; background: var(--line-strong); overflow: hidden; }
+.pre-form__bar > span { display: block; height: 100%; width: 100%; background: var(--cobre); transform: scaleX(0); transform-origin: left center; transition: transform .3s cubic-bezier(.16, 1, .3, 1); }
+
+.pre-step { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: var(--s-3); }
+.pre-step[hidden] { display: none; }
+
+.pre-step > legend { float: left; width: 100%; padding: 0; margin: 0 0 var(--s-3);
+  font: var(--display-weight) var(--t-card)/1.3 var(--font-display); letter-spacing: var(--display-tracking); color: var(--ink); }
+.pre-step > legend + * { clear: both; }
+/* without the script every question shows at once, one under the other */
+.pre-form:not(.is-stepped) .pre-step + .pre-step { margin-top: var(--s-6); }
+
+/* an answer: the whole row is the tap target, 56px tall */
+.pre-opt { display: flex; align-items: center; gap: var(--s-3); min-height: 56px; padding: var(--s-3) var(--s-4);
+  border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: var(--bg); color: var(--ink);
+  font: 400 var(--t-body)/1.4 var(--font-text); cursor: pointer; }
+.pre-opt input { flex: none; order: -1; width: 20px; height: 20px; margin: 0; accent-color: var(--cobre); }
+.pre-opt:hover { border-color: var(--cobre); }
+.pre-opt:has(input:checked) { border-color: var(--cobre); box-shadow: inset 0 0 0 1px var(--cobre); }
+.pre-opt:has(input[aria-invalid="true"]) { border-color: var(--error); }
+
+.pre-consent { cursor: pointer; }
+.pre-consent__link { margin: 0; font-size: var(--t-small); }
+.pre-consent__link .link { display: inline-flex; align-items: center; min-height: 44px; }
+
+.pre-form__nav [hidden] { display: none; }
+
+/* the confirmation: what goes to the WhatsApp, as a short list */
+.pre-done[hidden] { display: none; }
+
+.pre-done > h3 { margin: 0; font: var(--display-weight) var(--t-card)/1.3 var(--font-display); }
+.pre-done > p { margin: var(--s-3) 0 0; }
+.pre-done__list { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: var(--s-2) var(--s-4); margin: var(--s-5) 0; padding: var(--s-4) 0; border-block: 1px solid var(--line); font-size: var(--t-body); }
+.pre-done__list dt { color: var(--muted); }
+.pre-done__list dd { margin: 0; }
+
+
+/* one height for every step, so the panel never jumps between questions; the buttons sit at its foot */
+@media (min-width: 1024px) {
+  .pre-form.is-stepped { display: flex; flex-direction: column; min-height: 600px; }
+  .pre-form.is-stepped > .pre-form__nav { margin-top: auto; }
+}
+.pre-form.is-stepped { display: flex; flex-direction: column; }
+
+
+/* the message the team receives, drawn: one cream card, the real WhatsApp mark and the answers as one message */
+.pre__preview { margin-top: var(--s-6); padding: var(--s-5); background: var(--surface); color: var(--ink); border-radius: var(--r-lg); }
+.pre__preview-head { display: flex; align-items: center; gap: var(--s-3); padding-bottom: var(--s-4); border-bottom: 1px solid var(--line); }
+.pre__preview-head > span { display: grid; font-size: var(--t-small); line-height: 1.4; }
+.pre__preview-head > span > b { font-weight: 500; font-size: var(--t-body); }
+.pre__preview-head > span > span { color: var(--muted); }
+.pre__bubble { margin-top: var(--s-4); padding: var(--s-4); background: var(--bg); border-radius: var(--r-md) var(--r-md) var(--r-md) 2px;
+  border: 1px solid var(--line); font-size: var(--t-body); line-height: 1.6; }
+.pre__bubble p { margin: 0; }
+.pre__bubble b { font-weight: 600; }
+
+/* the deposit facts on a phone: the value under its name, never squeezed into a narrow right column */
+@media (max-width: 639px) {
+  #fgts .rows > li { grid-template-columns: minmax(0, 1fr); }
+  #fgts .rows__value { justify-self: start; text-align: left; }
+}
+
+/* the upright tablet (640 to 1023, judged at 768x1024 and 820x1180): every section on one screen.
+   The split photographs turn into a wide strip under their text, the pinned steps' still rows take
+   shorter pictures, and the drawn message steps aside so the question stays with its intro. */
+@media (min-width: 640px) and (max-width: 1023px) {
+  #fgts .frame--split, #situacoes .frame--split { --ratio: 42.86%; }
+}
+
+/* the upright tablet keeps the form beside its intro (two columns of six), the drawn message in the left one */
+@media (min-width: 640px) and (max-width: 1023px) {
+  #pre-atendimento .pre__preview { display: block; }
+  #pre-atendimento > .wrap.grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #pre-atendimento > .wrap.grid > * { grid-column: auto; }
+  #pre-atendimento .pre-form, #pre-atendimento .pre-done { padding: var(--s-5); }
+}
+
+/* a phone: the form stands on the section's ground with no panel, its answers as ruled rows (the words on the left
+   line, the mark at the right), like every list of the page */
+@media (max-width: 639px) {
+  .pre-form, .pre-done { background: none; padding: 0; border-radius: 0; }
+  .pre-opt input { order: 0; }
+  .pre-opt { justify-content: space-between; border: 0; border-bottom: 1px solid var(--line-strong);
+    border-radius: 0; padding: var(--s-3) 0; background: none; }
+  .pre-opt:has(input:checked) { box-shadow: none; border-bottom-color: var(--cobre); font-weight: 500; }
+  .pre-step { gap: 0; }
+}
+
+/* a phone: the first question right under the intro, the drawn message after the form */
+@media (max-width: 639px) {
+  #pre-atendimento > .wrap.grid { display: flex; flex-direction: column; gap: var(--s-6); }
+  #pre-atendimento > .wrap.grid > .span-5 { display: contents; }
+  #pre-atendimento .pre__facts { margin-top: 0; }
+  #pre-atendimento .pre__preview { order: 2; margin-top: 0; }
+}
+
+/* the hero's byline: the lawyer's name under the headline, after a copper hairline (a letter's signature).
+   Phone and tablet only; from 1024 the card on the photograph carries it */
+.hero .hero__byline { display: flex; align-items: center; gap: var(--s-3); margin-top: var(--s-4);
+  font: 500 var(--t-small)/1.4 var(--font-text); color: var(--muted); }
+.hero .hero__byline::before { content: ""; width: 24px; height: 1px; background: var(--cobre); flex: none; }
+@media (min-width: 1024px) { .hero .hero__byline { display: none; } }
+@media (max-width: 1023px) { .hero .ly-float { display: none; } }
+/* a phone: the photograph gives the byline its room, so the hero still ends inside the first screen */
+@media (max-width: 639px) { .hero--split .hero__media { min-height: 200px; } }
+@media (max-width: 1023px) { .hero .ly-float { display: none; } }
+
+/* ---------------------------------------------------------------- typeset
+   Roles: display (Playfair, the h1 and the statement), section title (Playfair, h2), question (Playfair, the
+   form's legend: the panel's focus), item title (Inter 500), body (Inter 400, 16 to 20), label and meta (Inter
+   500 or 400, 13 to 14, muted). Playfair speaks, Inter explains (DESIGN.md). */
+
+/* facts read as label then value: the label muted and plain, the value in ink at 500 */
+.rows--spec .rows__value { font-weight: 500; color: var(--ink); }
+
+/* the question is what the panel is for: one step above the item titles */
+.pre-step > legend { font-size: clamp(1.375rem, 0.6vw + 1rem, 1.625rem); line-height: 1.3; text-wrap: balance; }
+
+/* the statement sits a step above the section titles, so it never reads as one more h2 */
+
+/* light words on the deep brown: a little more leading and air than the same words on paper */
+.ground-inverse p, .ground-inverse li { line-height: 1.6; letter-spacing: 0.005em; }
+.ground-inverse h2 { letter-spacing: -0.01em; line-height: 1.14; }
+.ground-inverse .pre-opt span { letter-spacing: 0.005em; }
+
+/* the close's line keeps a reading measure; the progress count does not jiggle as it changes */
+.closing__cta .section-head p { max-width: 52ch; }
+#pre-progress-text { font-variant-numeric: tabular-nums; }
+
+/* ---------------------------------------------------------------- identity (DESIGN.md: the "IN" monogram)
+   Two coppers: cobre 600 on the creme, cobre 400 on the marrom. Dividers are 1px copper lines at low opacity,
+   echoing the strokes of the logo. */
+.ground-inverse, .nav--tone { --cobre: #c27a4a; }
+:root, .ground-base, .ground-surface, .ground-inverse { --line: color-mix(in oklab, var(--cobre) 30%, transparent); }
+
+/* the monogram: 56px tall in the bar on a desktop, 40px on a phone, its breathing room the width of the I's stem */
+.nav__logo .nav__mono { height: 56px; width: auto; margin-right: var(--s-2); }
+@media (max-width: 639px) { .nav__logo .nav__mono { height: 40px; } }
+
+/* the hero's watermark: the monogram large behind the words at 5%, as in the brand art. Decoration only, so it is
+   drawn by CSS on the section, never an image in the content */
+.hero.ground-inverse { position: relative; }
+.hero.ground-inverse::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .05;
+  background: url("../img/logo-ilara-creme.svg") no-repeat left -4% bottom 18% / auto 92%; }
+@media (max-width: 1023px) { .hero.ground-inverse::before { background-position: right -30% top 18%; background-size: auto 52%; } }
+
+/* the secondary button: a 1px cobre 600 outline on a clear ground (DESIGN.md, Components) */
+
+/* ---------------------------------------------------------------- colorize
+   Warm and restrained: the marrom bands carry the atmosphere, and copper speaks in one role per ground.
+   On the creme: cobre 600 for section titles (DESIGN.md: "títulos em fundo claro", 5.2 to 5.6:1) and links.
+   On the marrom: cobre 400 for links and the highlighted word, cobre 200 for highlighted support text (7.4 to 8.6:1).
+   Body text stays ink on every ground; the action keeps its filled cobre 600 button. */
+:root { --cobre-200: #d9a273; }
+main > .section:not(.ground-inverse) h2 { color: var(--p-accent); }
+.link { color: var(--accent); }
+.hero .hero__byline, .hero .ly-float__row, .footer .footer__col h3 { color: var(--cobre-200); }
+
+/* the browser's own surfaces in the brand's copper */
+::selection { background: color-mix(in oklab, #d9a273 45%, transparent); color: inherit; }
+input, textarea { caret-color: var(--cobre); }
+
+/* ---------------------------------------------------------------- animate
+   The pre-form's motion explains its state, nothing else (DESIGN.md: soft entrances only, no bounce).
+   - a question arrives from the side it comes from: 16px and opacity over 280ms, out at once;
+   - the confirmation is the focal moment: the panel settles in, then the answers line up one by one, the message
+     being put together for the team (a list shown as a list, the whole stagger capped at 360ms);
+   - a chosen answer and an error change in 150ms. */
+@keyframes pre-arrive { from { opacity: .35; transform: translateX(var(--pre-from, 16px)); } to { opacity: 1; transform: none; } }
+@keyframes pre-settle { from { opacity: .35; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes pre-fade { from { opacity: 0; } to { opacity: 1; } }
+
+.pre-step.is-arriving { animation: pre-arrive 280ms cubic-bezier(.16, 1, .3, 1) both; }
+.pre-step.is-arriving-back { --pre-from: -16px; animation: pre-arrive 280ms cubic-bezier(.16, 1, .3, 1) both; }
+
+.pre-done.is-arriving { animation: pre-settle 420ms cubic-bezier(.16, 1, .3, 1) both; }
+.pre-done.is-arriving .pre-done__list > * { animation: pre-arrive 360ms cubic-bezier(.16, 1, .3, 1) both; --pre-from: 8px; }
+.pre-done.is-arriving .pre-done__list > :nth-child(n+3) { animation-delay: 60ms; }
+.pre-done.is-arriving .pre-done__list > :nth-child(n+5) { animation-delay: 120ms; }
+.pre-done.is-arriving .pre-done__list > :nth-child(n+7) { animation-delay: 180ms; }
+.pre-done.is-arriving .pre-done__list > :nth-child(n+9) { animation-delay: 240ms; }
+.pre-done.is-arriving .pre-done__list > :nth-child(n+11) { animation-delay: 300ms; }
+
+.pre-opt { transition: border-color 150ms ease-out, box-shadow 150ms ease-out, background-color 150ms ease-out; }
+.pre-form .field__error:not([hidden]) { animation: pre-fade 150ms ease-out both; }
+
+/* reduced motion: the kit stops every animation and transition (system.css), so a question changes at once;
+   the change stays legible through the step count and the new question */
+
+/* one height for the multiple-choice steps (measured by fgts-form.js): the buttons hold still between questions */
+.pre-form.is-stepped .pre-step:has(input[type="radio"]) { min-height: var(--pre-step-h, 0px); align-content: start; }
+
+/* ---------------------------------------------------------------- polish */
+/* a step change scrolls the form into view below the fixed bar, never under it */
+.pre-form, .pre-done { scroll-margin-top: calc(var(--nav) + var(--s-4)); }
+
+/* keyboard focus on an answer: the whole row carries the ring, not only the 20px mark */
+.pre-opt:has(input:focus-visible) { outline: 2px solid var(--action); outline-offset: 2px; }
+
+/* the inner pages (privacy notice, photo credits): one reading column under the bar */
+main.legal-page { padding: calc(var(--nav) + var(--s-8)) 0 var(--s-9); min-height: 70svh; }
+main.legal-page > * { width: min(100% - 2 * var(--gut), 720px); margin-inline: auto; }
+main.legal-page h1 { margin: var(--s-6) 0 var(--s-5); font: var(--display-weight) var(--t-h2)/1.1 var(--font-display); letter-spacing: var(--display-tracking); color: var(--p-accent); text-wrap: balance; }
+main.legal-page h2 { margin: var(--s-7) 0 var(--s-3); font: var(--display-weight) var(--t-card)/1.3 var(--font-display); }
+main.legal-page p, main.legal-page li { font-size: var(--t-body); line-height: 1.6; max-width: 68ch; text-wrap: pretty; }
+main.legal-page p { margin: 0 0 var(--s-4); }
+main.legal-page ul { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--s-3); }
+main.legal-page li { padding-bottom: var(--s-3); border-bottom: 1px solid var(--line); }
+main.legal-page li a { color: var(--accent); text-underline-offset: 3px; }
+main.legal-page > p:first-child, main.legal-page > section { width: min(100% - 2 * var(--gut), 720px); margin-inline: auto; }
+main.legal-page > section > h1 { margin-top: var(--s-5); }
+main.legal-page > p:first-child { max-width: none; }
+
+/* ---------------------------------------------------------------- layout */
+/* a phone: the form section keeps the page's one heading-to-content step (32px), then 32px between its groups */
+@media (max-width: 639px) {
+  #pre-atendimento > .wrap.grid { gap: 0; }
+  #pre-atendimento .pre__facts { margin: 0 0 var(--s-6); }
+  #pre-atendimento .pre__preview { margin-top: var(--s-6); }
+}
+
+/* ---------------------------------------------------------------- the compact sections (12/12)
+   The client's brief for #depositos and #extrato: content height, not a whole screen; 96 to 128px above and below. */
+main > .section.secao-compacta { height: auto; min-height: 0; padding-block: clamp(96px, 6vw + 40px, 128px); }
+
+/* the dark band: a short claim, its explanation, the possible reasons beside it, then the action */
+#depositos { position: relative; overflow: hidden; }
+#depositos::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .05;
+  background: url("../img/logo-ilara-creme.svg") no-repeat right -6% center / auto 130%; }
+#depositos > .wrap { position: relative; z-index: 1; }
+#depositos h2 { max-width: 18ch; text-wrap: balance; }
+.meses__apoio { margin-top: var(--s-5); max-width: 52ch; font-size: clamp(1.125rem, 0.3vw + 1rem, 1.25rem); line-height: 1.6; color: var(--p-inv-ink); }
+.meses__rotulo { margin: 0 0 var(--s-4); font: 500 var(--t-small)/1.4 var(--font-text); color: var(--cobre-200); }
+.meses__lista { list-style: none; margin: 0; padding: 0; }
+.meses__lista li { display: flex; align-items: baseline; gap: var(--s-4); padding: var(--s-4) 0; border-top: 1px solid var(--line);
+  font-size: clamp(1.125rem, 0.3vw + 1rem, 1.25rem); line-height: 1.4; }
+.meses__lista li:last-child { border-bottom: 1px solid var(--line); }
+.meses__lista li::before { content: ""; flex: none; width: 16px; height: 1px; background: var(--cobre); transform: translateY(-5px); }
+.meses__acao { margin-top: var(--s-8); }
+@media (max-width: 1023px) { .meses__motivos { margin-top: var(--s-7); } }
+
+/* the steps: a large copper number in the display face, the text top-aligned beside it */
+#extrato .section-head { margin-bottom: var(--s-7); }
+.passos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-7) var(--gutter); }
+.passo { display: grid; grid-template-columns: var(--passo-num, 76px) minmax(0, 1fr); column-gap: var(--s-5); align-items: start;
+  padding-top: var(--s-5); border-top: 1px solid var(--line); }
+.passo__num { font: var(--display-weight) clamp(2.75rem, 2vw + 1.75rem, 4rem)/1 var(--font-display); letter-spacing: -0.02em; color: var(--p-accent);
+  font-variant-numeric: lining-nums tabular-nums; text-box: trim-both cap alphabetic; }
+.passo__texto { display: grid; gap: var(--s-3); align-content: start; }
+.passo__icone { width: 28px; height: 28px; color: var(--p-accent); }
+.passo__texto h3 { margin: 0; font: 500 var(--t-card)/1.3 var(--font-text); color: var(--ink); text-wrap: balance; }
+.passo__texto p { margin: 0; max-width: 60ch; font-size: clamp(1.0625rem, 0.15vw + 1rem, 1.125rem); line-height: 1.6; }
+.passos__fecho { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-5) var(--s-7);
+  margin-top: var(--s-8); }
+.passos__fecho p { margin: 0; max-width: 46ch; font: var(--display-weight) clamp(1.375rem, 0.8vw + 1rem, 1.75rem)/1.3 var(--font-display); color: var(--ink); text-wrap: balance; }
+@media (max-width: 1023px) {
+  .passos { grid-template-columns: minmax(0, 1fr); }
+  .passos__fecho .btn { width: 100%; }
+}
+/* one number column for every step, so the three texts share one left line */
+@media (max-width: 1023px) { .passo { --passo-num: 60px; } }
+
+/* ---------------------------------------------------------------- buttons: direction A, editorial (chosen 12/12)
+   The action written like a line in a letter: the display serif, a 1px copper hairline under it, an arrow that steps
+   forward on hover. No box. The secondary is the body face in copper, its hairline quieter.
+   On the creme: marrom words (17:1), copper on hover (5.57:1). On the marrom: creme words (16:1), cobre claro on hover (5.64:1). */
+:root { --ed-marrom: #1a0b07; --ed-creme: #f3e9df; --ed-cobre: #8c5230; --ed-cobre-tinta: #6e3e23; --ed-cobre-claro: #c27a4a; --ed-cobre-200: #d9a273; --ed-linha: #cdb7a3; }
+html[data-buttons] .btn {
+  box-sizing: border-box; display: inline-flex; align-items: center; gap: var(--s-3); height: auto; min-height: 48px; padding: var(--s-3) 0;
+  background: none; border: 0; border-radius: 0; box-shadow: inset 0 -1px 0 var(--ed-cobre);
+  font: 500 1.25rem/1.2 var(--font-display); letter-spacing: -0.005em; white-space: nowrap; text-decoration: none; color: var(--ed-marrom);
+  transition: color 180ms cubic-bezier(.16, 1, .3, 1), box-shadow 180ms cubic-bezier(.16, 1, .3, 1);
+}
+.btn__seta { flex: none; width: 18px; height: 18px; color: var(--ed-cobre); transition: transform 180ms cubic-bezier(.16, 1, .3, 1); }
+html[data-buttons] .btn:hover { background: none; color: var(--ed-cobre); box-shadow: inset 0 -2px 0 var(--ed-cobre); }
+.btn:hover .btn__seta { transform: translateX(6px); }
+html[data-buttons] .btn:active { color: var(--ed-cobre-tinta); }
+html[data-buttons] .btn:focus-visible { outline: 2px solid var(--ed-marrom); outline-offset: 4px; }
+
+html[data-buttons] .btn--secondary, html[data-buttons] .btn-row > .btn--secondary {
+  font: 500 1.0625rem/1.2 var(--font-text); letter-spacing: 0; color: var(--ed-cobre); box-shadow: inset 0 -1px 0 var(--ed-linha); background: none; border: 0; text-decoration: none; }
+html[data-buttons] .btn--secondary:hover { color: var(--ed-cobre-tinta); box-shadow: inset 0 -1px 0 var(--ed-cobre); }
+
+/* on the marrom (the hero, the dark band, the bar, the footer) */
+html[data-buttons] :is(.ground-inverse, .nav--tone) .btn { color: var(--ed-creme); box-shadow: inset 0 -1px 0 var(--ed-cobre-claro); }
+:is(.ground-inverse, .nav--tone) .btn__seta { color: var(--ed-cobre-claro); }
+html[data-buttons] :is(.ground-inverse, .nav--tone) .btn:hover { color: var(--ed-cobre-claro); box-shadow: inset 0 -2px 0 var(--ed-cobre-claro); }
+html[data-buttons] :is(.ground-inverse, .nav--tone) .btn--secondary { color: var(--ed-cobre-200); box-shadow: inset 0 -1px 0 var(--ed-cobre-tinta); }
+html[data-buttons] :is(.ground-inverse, .nav--tone) .btn--secondary:hover { color: var(--ed-creme); box-shadow: inset 0 -1px 0 var(--ed-cobre-claro); }
+html[data-buttons] :is(.ground-inverse, .nav--tone) .btn:focus-visible { outline-color: var(--ed-cobre-claro); }
+
+/* in the bar: the words a size down so the 72px bar keeps its air */
+html[data-buttons] .nav__actions .btn { font-size: 1.125rem; padding-inline: 0; }
+
+/* rows of actions: words side by side, never stretched across a phone */
+html[data-buttons] .btn-row { gap: var(--s-5) var(--s-7); align-items: center; }
+@media (max-width: 639px) {
+  html[data-buttons] .btn-row > .btn, html[data-buttons] .passos__fecho .btn { width: auto; justify-content: flex-start; }
+}
+/* the phone bar keeps its action at the bar's left line */
+html[data-buttons] .actionbar .btn { width: auto; justify-content: flex-start; }
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-buttons] .btn, .btn__seta { transition: none; }
+  .btn:hover .btn__seta { transform: none; }
+}
+html[data-buttons] .passos__fecho .btn { width: auto; }
+@media (max-width: 639px) {
+  html[data-buttons] .btn-row { align-items: flex-start; justify-content: flex-start; }
+  html[data-buttons] .btn-row > .btn { align-self: flex-start; }
+}
+
+/* ---------------------------------------------------------------- the audit fixes (12/12): fewer generated tells */
+/* links end on their underline, never on a glued arrow */
+.link::after { content: none; }
+
+/* FGTS: the one real figure set large beside the rows, in place of a stock photograph */
+.fgts__numero { align-self: start; }
+.fgts__valor { margin: 0; font: var(--display-weight) clamp(7rem, 10vw + 1.5rem, 12.5rem)/0.9 var(--font-display); letter-spacing: -0.03em; color: var(--p-accent);
+  font-variant-numeric: lining-nums; text-box: trim-both cap alphabetic; }
+.fgts__texto { margin: var(--s-5) 0 0; max-width: 24ch; font-size: var(--t-lead); line-height: 1.4; color: var(--ink); }
+@media (max-width: 1023px) { .fgts__numero { margin-top: var(--s-7); } }
+
+/* Situações: four short items, two by two, each closed by its hairline */
+.situacoes { list-style: none; margin: var(--s-7) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--gutter); }
+.situacoes li { padding: var(--s-5) 0; border-top: 1px solid var(--line); }
+.situacoes li:nth-last-child(-n+2) { border-bottom: 1px solid var(--line); }
+.situacoes h3 { margin: 0; font: 500 var(--t-card)/1.3 var(--font-text); color: var(--ink); }
+.situacoes p { margin: var(--s-2) 0 0; max-width: 46ch; }
+@media (max-width: 639px) { .situacoes { grid-template-columns: minmax(0, 1fr); } .situacoes li:nth-last-child(2) { border-bottom: 0; } }
+
+/* the steps: an index read down the page, the number, the step and its line on one row */
+.passos { grid-template-columns: minmax(0, 1fr); gap: 0; }
+.passo { padding: var(--s-5) 0; align-items: baseline; }
+.passo:last-child { border-bottom: 1px solid var(--line); }
+.passo__texto { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); column-gap: var(--gutter); align-items: baseline; }
+@media (max-width: 1023px) { .passo__texto { grid-template-columns: minmax(0, 1fr); } }
+
+/* the footer: a mast, the name and its line, then one row of links */
+.rodape { display: grid; justify-items: start; gap: var(--s-2); }
+.rodape .footer__lede { margin: 0; }
+.rodape__links { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-6); margin-top: var(--s-5); }
+.rodape__links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; }
+.rodape__links a:hover { text-decoration-color: currentColor; }
+
+/* the footer: its heading, the mast and the legal row at content height, like the compact sections above it */
+footer.closing { height: auto; min-height: 0; padding-block: clamp(96px, 6vw + 40px, 128px) var(--s-7); }
+footer.closing > .wrap { display: grid; gap: var(--s-8); }
+
+/* the minimal footer (12/12): the name and its line at the left, one row of links and the Instagram mark at the right,
+   the legal row under them; no closing heading */
+footer.closing.rodape-minimo { padding-block: var(--s-8) var(--s-6); }
+footer.closing.rodape-minimo > .wrap { display: grid; gap: var(--s-7); }
+.rodape-minimo .rodape { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--s-6) var(--s-8); }
+.rodape__marca { display: grid; gap: var(--s-2); }
+.rodape-minimo .rodape__links { margin: 0; align-items: center; }
+.rodape__insta { display: inline-grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%;
+  color: var(--ink); text-decoration: none; transition: color 180ms ease-out, border-color 180ms ease-out; }
+.rodape-minimo .rodape__links a.rodape__insta { display: inline-grid; place-items: center; width: 44px; height: 44px; min-height: 0; padding: 0; text-decoration: none; }
+.rodape__insta svg { display: block; }
+.rodape__insta:hover { color: var(--cobre); border-color: var(--cobre); }
+.rodape-minimo .footer__legal { margin: 0; padding-top: var(--s-5); border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-3); }
+@media (prefers-reduced-motion: reduce) { .rodape__insta { transition: none; } }
+
+/* the footer's notice: the OAB caution as a readable line under the name, not small print */
+.rodape__aviso { margin: var(--s-3) 0 0; max-width: 46ch; font-size: var(--t-body); line-height: 1.5; color: var(--muted); }
+
+/* type follows the reader's own font size (audit 13/12): the kit's scale restated in rem (16px = 1rem),
+   so a larger default font in the browser grows the text and zoom still works as before */
+:root {
+  --t-label: .8125rem; --t-small: .875rem; --t-body: 1rem; --t-lead: 1.125rem; --t-card: 1.125rem; --t-h3: 1.5rem;
+  --t-h2: clamp(1.875rem, 1.72vw + 1.4563rem, 3rem);
+  --t-h1: clamp(2.375rem, 3.24vw + 1.5875rem, 4.5rem);
+  --t-stat: clamp(1.75rem, .952vw + 1.5181rem, 2.375rem);
+}
+@media (min-width: 1024px) { :root { --t-lead: 1.25rem; --t-card: 1.25rem; --t-h3: 1.75rem; } }
+.nav__logo { font-size: 1.375rem; }
+@media (max-width: 639px) { .nav__logo { font-size: 1.25rem; } }
+.nav__link { font-size: .9375rem; }
+@media (max-width: 1023px) { .nav.is-open .nav__link { font-size: 1.25rem; } }
+/* the bar's hidden state while the form is on screen; the kit's own slide, so the two read as one */
+@media (max-width: 639px) {
+  html.sem-barra body > nav.actionbar { transform: translateY(100%); visibility: hidden;
+    transition: transform 240ms var(--ease), visibility 0s 240ms; }
+}
+@media (prefers-reduced-motion: reduce) { html.sem-barra body > nav.actionbar { transition: none; } }
+/* the split hero's headline and lead from the layout kit, in rem as well */
+:root {
+  --ly-h1: calc(var(--ly-scale) * clamp(2.5rem, 3.048vw + 1.7569rem, 4.5rem));
+  --ly-lead: clamp(1.0625rem, .286vw + .9931rem, 1.25rem);
+}

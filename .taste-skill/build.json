@@ -1,0 +1,11 @@
+{
+ "page": "index.html",
+ "url": null,
+ "root": null,
+ "kind": "service",
+ "category": "orientação trabalhista sobre FGTS",
+ "primary": "Fazer o pré-atendimento",
+ "rounds": 3,
+ "start": "2026-12-12T03:45:05.113Z",
+ "by": "gate.mjs --start"
+}

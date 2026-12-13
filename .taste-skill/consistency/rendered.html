@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="pt-BR" data-type="service" data-radius="soft" data-buttons="solid" data-motion="" class="m-enter mo-js m-enter-done mo-safe" data-mode="light" style="--g-kl: 1.000; --g-k: 1.000; --g-kp: 0.203; --g-kd: 0.990;" data-tone="light" data-moments-ready="2" data-ready="1"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ilara Neves: orientação sobre depósitos do FGTS</title>
+<meta name="description" content="Saiba quem deposita o FGTS, quanto e até quando, como consultar o extrato no aplicativo e o que observar quando faltam meses. Pré-atendimento pelo WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ilara Neves: orientação sobre depósitos do FGTS">
+<meta property="og:description" content="Como funcionam os depósitos do FGTS e o que observar quando faltam meses no extrato.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#fff9f1">
+<!-- <link rel="canonical" href="https://[domínio do escritório]/fgts/"> quando o domínio for definido -->
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+
+<!-- Consentimento (LGPD): Google Consent Mode começa negado; só muda quando o escritório adotar um banner de
+     consentimento. Depois, o Google Tag Manager, carregado por js/fgts-config.js quando o ID for informado. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', wait_for_update: 500 });
+</script>
+<script src="js/fgts-config.js"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<!-- start.mjs brand --page service (as printed), then the brief's own colours and faces from DESIGN.md:
+     the inverse ground is the deep brown (#2A100E) with cream words and the copper action, and the faces are the
+     brief's Playfair Display and Inter (DESIGN.md: "Fontes obrigatórias") in place of the dealt Newsreader / Hanken. -->
+<style>
+:root {
+  --p-bg: #fff9f1; --p-surface: #f3e7d7; --p-ink: #171313; --p-muted: #65615e;
+  --p-accent: #713b28; --p-accent-ink: #fff9f1; --p-action: #713b28; --p-action-ink: #fff9f1;
+  --p-inv-bg: #2a100e; --p-inv-surface: #3a1d18; --p-inv-ink: #f3e7d7; --p-inv-muted: #cbb7a4;
+  --p-inv-accent: #b66d3e; --p-inv-accent-ink: #171313; --p-inv-action: #b66d3e; --p-inv-action-ink: #171313;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-text: "Inter", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.018em;
+  --display-tracking-xl: -0.025em;
+  --ly-scale: 1.06;
+  --cobre: #b66d3e;
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/pinned-chapters/moment.js">
+<link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
+<!-- page CSS: the pre-form's steps (a visual the kit lacks) and one hairline in copper -->
+<link rel="stylesheet" href="css/fgts.css">
+<link rel="stylesheet" href="http://127.0.0.1:5200/assets/moments/pinned-chapters/moment.css"><link rel="stylesheet" href="http://127.0.0.1:5200/assets/moments/word-highlight/moment.css"></head>
+<body>
+<!-- type: service (a law practice: people are hired)
+     deal: hero split (re-dealt from photo: its h1 holds 32 characters and the brief's own headline has 44), nav nav-mega,
+     close close-type, footer footer-columns, rhythm dark-band (the brief asks for dark and light sections in turn; dealt
+     surface-pairs keeps the extrato band on the surface), buttons solid, mark dots, grounds none (kind other)
+     palette: the client's own (DESIGN.md) through start.mjs brand: off-white ground, terracotta action, deep brown band
+     type: Playfair Display / Inter (the brief's), weight 400 for headings
+     moments: pinned-chapters in #extrato (the three steps of reading the statement, one picture each),
+              word-highlight in #depositos (the one statement every visitor must read: a blank month is not proof) -->
+
+<header class="nav" data-m-nav="1">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Pular para o conteúdo</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>Ilara Neves</a>
+    <nav class="nav__links" aria-label="Principal">
+      <div class="nav__item">
+        <a class="nav__link" href="#fgts">FGTS <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><button class="nav__expand" type="button" aria-label="Show FGTS links" aria-expanded="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">Entenda o FGTS</p>
+              <a href="#fgts">Os depósitos<span>Quem deposita, quanto e quando</span></a>
+              <a href="#extrato">O extrato<span>Três passos no aplicativo</span></a>
+              <a href="#depositos">Meses sem depósito<span>Quando um mês fica em branco</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Seu caso</p>
+              <a href="#situacoes">Situações<span>Sinais que merecem atenção</span></a>
+              <a href="#pre-atendimento">Pré-atendimento<span>Seis perguntas rápidas</span></a>
+            </div>
+            <a class="menu-card span-3 start-10" href="#extrato">
+              <div class="panel"><img class="frame__img" src="assets/img/photo-f51439363-500.webp" alt="Mãos segurando um celular ao lado de um copo de café" width="500" height="333" data-source="stand-in" data-subject="stand-in"></div>
+              <span class="t-card">Consultar o extrato</span>
+              <span class="t-small muted">Passo a passo no aplicativo FGTS</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#extrato">Extrato</a></div>
+      <div class="nav__item"><a class="nav__link" href="#depositos">Depósitos</a></div>
+      <div class="nav__item"><a class="nav__link" href="#situacoes">Situações</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#pre-atendimento">Fazer o pré-atendimento</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--split is-still is-entered" data-enter="" aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-6">
+        <h1 id="hero-h">Seu FGTS está sendo depositado corretamente?</h1>
+        <p class="hero__lead">Entenda como funcionam os depósitos do FGTS e saiba o que observar caso existam irregularidades. Em regra, a empresa deposita 8% da remuneração todo mês.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="#pre-atendimento">Fazer o pré-atendimento<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"></path><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"></path></svg></a><a class="btn btn--secondary" href="#fgts">Entenda sua situação</a></div>
+      </div>
+      <!-- CLIENT SLOT: retrato profissional da Dra. Ilara Neves (vertical, luz natural, fundo neutro e quente).
+           Até a foto chegar, esta mesa de trabalho ocupa o quadro; nenhuma pessoa no lugar dela. -->
+      <div class="hero__media span-6 start-7">
+        <img src="assets/img/photo-f194674124.webp" srcset="assets/img/photo-f194674124-500.webp 500w, assets/img/photo-f194674124-960.webp 960w, assets/img/photo-f194674124-1280.webp 1280w, assets/img/photo-f194674124.webp 1920w" sizes="(max-width: 1023px) 100vw, 75vw" width="1920" height="1280" alt="Mesa de madeira com uma pasta de documentos aberta, canetas e óculos" style="--ly-pos: 45% 55%" fetchpriority="high" decoding="async" data-source="stand-in" data-subject="stand-in">
+        <div class="ly-float">
+          <div class="ly-float__row"><span>Advocacia trabalhista</span></div>
+          <div class="ly-float__title">Dra. Ilara Neves</div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="fgts" style="--hm: 2" aria-labelledby="fgts-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5">
+        <div class="section-head">
+          <h2 id="fgts-h">O FGTS e os depósitos mensais</h2>
+          <p>O Fundo de Garantia do Tempo de Serviço é uma conta em seu nome na Caixa. Quem deposita é a empresa: o valor não sai do seu salário.</p>
+        </div>
+        <ul class="rows">
+          <li><span class="rows__name">Quem deposita</span><span class="rows__value">A empresa</span></li>
+          <li><span class="rows__name">Quanto</span><span class="rows__value">8% da remuneração</span></li>
+          <li><span class="rows__name">Jovem aprendiz</span><span class="rows__value">2% da remuneração</span></li>
+          <li><span class="rows__name">Prazo</span><span class="rows__value">Até o dia 20 do mês seguinte</span></li>
+          <li><span class="rows__name">Onde conferir</span><span class="rows__value">Extrato do aplicativo FGTS</span></li>
+        </ul>
+        <p class="fgts__more"><a class="link" href="#extrato">Ver como consultar o extrato</a></p>
+      </div>
+      <div class="frame frame--photo frame--split span-6 start-7">
+        <img class="frame__img" src="assets/img/photo-f197429013.webp" srcset="assets/img/photo-f197429013-500.webp 500w, assets/img/photo-f197429013-960.webp 960w, assets/img/photo-f197429013.webp 1280w" sizes="(max-width: 1023px) 100vw, 50vw" width="1280" height="853" alt="Livro de capa dourada com uma caneta e óculos de leitura sobre a mesa" loading="eager" decoding="async" data-source="stand-in" data-subject="stand-in">
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-surface is-static" id="extrato" style="--h: 2; --mo-hold: 1;" data-moment="pinned-chapters" aria-labelledby="extrato-h" data-moment-still="reduced" data-moment-mounted="1">
+    <div class="wrap mo-pc__grid">
+      <div class="mo-pc__text">
+        <h2 id="extrato-h">Como consultar o extrato do FGTS</h2>
+        <ol class="mo-pc__steps">
+          <li class="mo-pc__step">
+            <h3>Instale o aplicativo FGTS</h3>
+            <p><span class="mo-pc__p-in">O aplicativo oficial da Caixa é gratuito para Android e iPhone. Entre com o seu CPF e siga as etapas de acesso.</span></p>
+            <figure class="mo-pc__visual"><img src="assets/img/photo-f51439363.webp" srcset="assets/img/photo-f51439363-500.webp 500w, assets/img/photo-f51439363-960.webp 960w, assets/img/photo-f51439363.webp 1280w" sizes="(max-width: 1023px) 100vw, 50vw" alt="Mãos segurando um celular ao lado de um copo de café" width="1280" height="853" loading="eager" decoding="async" data-source="stand-in" data-subject="stand-in"></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Escolha a conta do FGTS de cada empresa</h3>
+            <p><span class="mo-pc__p-in">Cada emprego com carteira assinada tem a sua conta. Na tela inicial, escolha a empresa e abra o extrato.</span></p>
+            <figure class="mo-pc__visual"><img src="assets/img/photo-f194107437.webp" srcset="assets/img/photo-f194107437-500.webp 500w, assets/img/photo-f194107437-960.webp 960w, assets/img/photo-f194107437.webp 1280w" sizes="(max-width: 1023px) 100vw, 50vw" alt="Pessoa anotando num caderno, sentada à mesa ao lado de um notebook" width="1280" height="853" loading="eager" decoding="async" data-source="stand-in" data-subject="stand-in"></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Confira o FGTS mês a mês</h3>
+            <p><span class="mo-pc__p-in">Procure um depósito para cada mês trabalhado. Anote os meses em branco e os valores lançados com atraso.</span></p>
+            <figure class="mo-pc__visual"><img src="assets/img/photo-f41430144.webp" srcset="assets/img/photo-f41430144-500.webp 500w, assets/img/photo-f41430144-960.webp 960w, assets/img/photo-f41430144.webp 1280w" sizes="(max-width: 1023px) 100vw, 50vw" alt="Mão escrevendo num caderno ao lado de um notebook" width="1280" height="853" loading="eager" decoding="async" data-source="stand-in" data-subject="stand-in"></figure>
+          </li>
+        </ol>
+      </div>
+      <div class="mo-pc__visuals frame"></div>
+    </div>
+  </section>
+
+  <section class="section statement ground-inverse mo-wh is-done" id="depositos" data-moment="word-highlight" aria-label="Meses sem depósito" data-moment-still="reduced" data-moment-mounted="1">
+    <div class="wrap">
+      <p class="t-label">Meses sem depósito</p>
+      <p class="mo-wh__text" aria-label="Um mês em branco no extrato nem sempre significa irregularidade: o depósito pode ter sido lançado depois, ou o contrato pode ter ficado suspenso no período. Por isso, cada caso depende de análise individual."><span class="mo-w is-on" aria-hidden="true"><span class="mo-i">Um</span></span> <span class="mo-w is-on" aria-hidden="true"><span class="mo-i">mês</span></span> <span class="mo-w is-on" aria-hidden="true"><span class="mo-i">em</span></span> <span class="mo-w is-on" aria-hidden="true"><span class="mo-i">branco</span></span> <span class="mo-w is-on" aria-hidden="true"><span class="mo-i">no</span></span> <span class="mo-w is-on" aria-hidden="true"><span class="mo-i">extrato</span></span> <span class="mo-w is-on" aria-hidden="true"><span class="mo-i">nem</span></span> <span class="mo-w is-on" aria-hidden="true"><span class="mo-i">sempre</span></span> <span class="mo-w is-on" aria-hidden="true"><span class="mo-i">significa</span></span> <span class="mo-w is-on" aria-hidden="true"><span class="mo-i">irregularidade:</span></span> <span class="mo-w is-on" aria-hidden="true"><span class="mo-i">o</span></span> <span class="mo-w is-on" aria-hidden="true"><span class="mo-i">depósito</span></span> <span class="mo-w is-on" aria-hidden="true"><span class="mo-i">pode</span></span> <span class="mo-w is-on" aria-hidden="true"><span class="mo-i">ter</span></span> <span class="mo-w is-on" aria-hidden="true"><span class="mo-i">sido</span></span> <span class="mo-w is-on" aria-hidden="true"><span class="mo-i">lançado</span></span> <span class="mo-w is-on" aria-hidden="true"><span class="mo-i">depois,</span></span> <span class="mo-w is-on" aria-hidden="true"><span class="mo-i">ou</span></span> <span class="mo-w is-on" aria-hidden="true"><span class="mo-i">o</span></span> <span class="mo-w is-on" aria-hidden="true"><span class="mo-i">contrato</span></span> <span class="mo-w is-on" aria-hidden="true"><span class="mo-i">pode</span></span> <span class="mo-w is-on" aria-hidden="true"><span class="mo-i">ter</span></span> <span class="mo-w is-on" aria-hidden="true"><span class="mo-i">ficado</span></span> <span class="mo-w is-on" aria-hidden="true"><span class="mo-i">suspenso</span></span> <span class="mo-w is-on" aria-hidden="true"><span class="mo-i">no</span></span> <span class="mo-w is-on" aria-hidden="true"><span class="mo-i">período.</span></span> <span class="mo-w is-on" aria-hidden="true"><span class="mo-i">Por</span></span> <span class="mo-w is-on" aria-hidden="true"><span class="mo-i">isso,</span></span> <span class="mo-w is-on" aria-hidden="true"><span class="mo-i">cada</span></span> <span class="mo-w is-on" aria-hidden="true"><span class="mo-i">caso</span></span> <span class="mo-w is-on" aria-hidden="true"><span class="mo-i">depende</span></span> <span class="mo-w is-on" aria-hidden="true"><span class="mo-i">de</span></span> <strong><span class="mo-w is-on" aria-hidden="true"><span class="mo-i">análise</span></span> <span class="mo-w is-on" aria-hidden="true"><span class="mo-i">individual</span></span></strong><span class="mo-w is-on" aria-hidden="true"><span class="mo-i">.</span></span></p>
+    </div>
+  </section>
+
+  <section class="section" id="situacoes" style="--hm: 2" aria-labelledby="situacoes-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5">
+        <div class="section-head">
+          <h2 id="situacoes-h">Situações do FGTS que merecem atenção</h2>
+          <p>Nenhuma delas é, sozinha, prova de irregularidade. Se reconhecer a sua, guarde o extrato e os holerites e busque orientação.</p>
+        </div>
+        <ul class="rows">
+          <li><span class="rows__name">A empresa não faz os depósitos</span><p>O extrato não mostra nenhum valor desde a contratação.</p></li>
+          <li><span class="rows__name">Existem meses sem movimentação</span><p>Alguns meses trabalhados aparecem em branco.</p></li>
+          <li><span class="rows__name">Os depósitos estão atrasados</span><p>Os valores entram depois do dia 20 do mês seguinte.</p></li>
+          <li><span class="rows__name">Você não sabe consultar o extrato</span><p>Sem ele, não dá para saber se está tudo em dia.</p></li>
+        </ul>
+      </div>
+      <div class="frame frame--photo frame--split span-6 start-7">
+        <img class="frame__img" src="assets/img/photo-f194440257.webp" srcset="assets/img/photo-f194440257-500.webp 500w, assets/img/photo-f194440257-960.webp 960w, assets/img/photo-f194440257.webp 1280w" sizes="(max-width: 1023px) 100vw, 50vw" width="1280" height="853" alt="Mãos fazendo anotações numa agenda aberta sobre o colo" loading="eager" decoding="async" data-source="stand-in" data-subject="stand-in">
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-inverse" id="pre-atendimento" style="--hm: 2" aria-labelledby="pre-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5">
+        <div class="section-head">
+          <h2 id="pre-h">Vamos entender melhor sua situação?</h2>
+          <p>Responda algumas perguntas rápidas para que nossa equipe tenha informações iniciais sobre seu caso.</p>
+        </div>
+        <ul class="pre__facts">
+          <li>Seis etapas curtas, uma pergunta por vez</li>
+          <li>Sem CPF e sem documentos neste primeiro contato</li>
+        </ul>
+        <div class="pre__preview ui" role="img" aria-label="Exemplo da mensagem que chega ao WhatsApp da equipe: a campanha FGTS e as respostas do pré-atendimento, uma por linha">
+          <div class="pre__preview-head"><img data-icon="whatsapp" class="ic ic-40" src="assets/icons/whatsapp.svg" alt="" width="40" height="40"><span><b>Equipe Ilara Neves</b><span>Mensagem do pré-atendimento</span></span></div>
+          <div class="pre__bubble" aria-hidden="true">
+            <p><b>Campanha:</b> FGTS</p>
+            <p><b>Ainda trabalha na empresa:</b> Não, já saí</p>
+            <p><b>Carteira assinada:</b> Sim</p>
+            <p><b>Tempo na empresa:</b> Mais de 2 anos</p>
+            <p><b>Situação:</b> Existem meses sem depósito</p>
+          </div>
+        </div>
+      </div>
+      <div class="span-6 start-7">
+        <!-- O pré-formulário: uma pergunta por etapa (js/fgts-form.js). Sem script, todas as etapas aparecem juntas.
+             O envio abre o WhatsApp da equipe com a mensagem montada; o número fica em js/fgts-config.js. -->
+        <form class="form pre-form is-stepped" id="pre-form" action="https://wa.me/" method="get" target="_blank" rel="noopener" novalidate="" data-fix="Falta responder: {n}." aria-describedby="pre-progress-text">
+          <div class="pre-form__progress">
+            <p class="t-small" id="pre-progress-text" aria-live="polite">Etapa 1 de 6</p>
+            <div class="pre-form__bar" aria-hidden="true"><span style="width: 16.6667%;"></span></div>
+          </div>
+
+          <fieldset class="pre-step" data-step="1" tabindex="-1">
+            <legend>Você ainda trabalha na empresa?</legend>
+            <label class="pre-opt"><input type="radio" name="vinculo" value="Sim, ainda trabalho" required="" aria-describedby="err-vinculo"><span>Sim, ainda trabalho</span></label>
+            <label class="pre-opt"><input type="radio" name="vinculo" value="Não, já saí" aria-describedby="err-vinculo"><span>Não, já saí</span></label>
+            <p class="field__error" id="err-vinculo" hidden="">Escolha se você ainda trabalha na empresa.</p>
+          </fieldset>
+
+          <fieldset class="pre-step" data-step="2" tabindex="-1" hidden="">
+            <legend>Você trabalhava com carteira assinada?</legend>
+            <label class="pre-opt"><input type="radio" name="carteira" value="Sim" required="" aria-describedby="err-carteira"><span>Sim</span></label>
+            <label class="pre-opt"><input type="radio" name="carteira" value="Não" aria-describedby="err-carteira"><span>Não</span></label>
+            <label class="pre-opt"><input type="radio" name="carteira" value="Não tenho certeza" aria-describedby="err-carteira"><span>Não tenho certeza</span></label>
+            <p class="field__error" id="err-carteira" hidden="">Escolha uma das três respostas.</p>
+          </fieldset>
+
+          <fieldset class="pre-step" data-step="3" tabindex="-1" hidden="">
+            <legend>Por quanto tempo trabalhou ou trabalha nessa empresa?</legend>
+            <label class="pre-opt"><input type="radio" name="tempo" value="Menos de 6 meses" required="" aria-describedby="err-tempo"><span>Menos de 6 meses</span></label>
+            <label class="pre-opt"><input type="radio" name="tempo" value="De 6 meses a 1 ano" aria-describedby="err-tempo"><span>De 6 meses a 1 ano</span></label>
+            <label class="pre-opt"><input type="radio" name="tempo" value="De 1 a 2 anos" aria-describedby="err-tempo"><span>De 1 a 2 anos</span></label>
+            <label class="pre-opt"><input type="radio" name="tempo" value="Mais de 2 anos" aria-describedby="err-tempo"><span>Mais de 2 anos</span></label>
+            <p class="field__error" id="err-tempo" hidden="">Escolha o tempo mais próximo do seu.</p>
+          </fieldset>
+
+          <fieldset class="pre-step" data-step="4" tabindex="-1" hidden="">
+            <legend>Você já consultou seu extrato do FGTS?</legend>
+            <label class="pre-opt"><input type="radio" name="extrato" value="Sim" required="" aria-describedby="err-extrato"><span>Sim</span></label>
+            <label class="pre-opt"><input type="radio" name="extrato" value="Não" aria-describedby="err-extrato"><span>Não</span></label>
+            <p class="field__error" id="err-extrato" hidden="">Escolha se você já consultou o extrato.</p>
+          </fieldset>
+
+          <fieldset class="pre-step" data-step="5" tabindex="-1" hidden="">
+            <legend>Qual situação mais se aproxima do seu caso?</legend>
+            <label class="pre-opt"><input type="radio" name="situacao" value="Nunca foram realizados depósitos" required="" aria-describedby="err-situacao"><span>Nunca foram realizados depósitos</span></label>
+            <label class="pre-opt"><input type="radio" name="situacao" value="Existem meses sem depósito" aria-describedby="err-situacao"><span>Existem meses sem depósito</span></label>
+            <label class="pre-opt"><input type="radio" name="situacao" value="Os depósitos estão atrasados" aria-describedby="err-situacao"><span>Os depósitos estão atrasados</span></label>
+            <label class="pre-opt"><input type="radio" name="situacao" value="Não sei identificar o problema" aria-describedby="err-situacao"><span>Não sei identificar o problema</span></label>
+            <p class="field__error" id="err-situacao" hidden="">Escolha a situação mais próxima da sua.</p>
+          </fieldset>
+
+          <fieldset class="pre-step" data-step="6" tabindex="-1" hidden="">
+            <legend>Seus dados de contato</legend>
+            <div class="field"><label for="f-nome">Nome completo</label>
+              <input id="f-nome" name="nome" type="text" autocomplete="name" required="" minlength="3" aria-describedby="f-nome-err">
+              <p class="field__error" id="f-nome-err" hidden="">Escreva seu nome completo.</p></div>
+            <div class="field"><label for="f-whats">WhatsApp com DDD</label>
+              <input id="f-whats" name="whatsapp" type="tel" autocomplete="tel-national" inputmode="tel" required="" aria-describedby="f-whats-err">
+              <p class="field__error" id="f-whats-err" hidden="">Escreva o DDD e o número, com 10 ou 11 dígitos.</p></div>
+            <label class="pre-consent"><input type="checkbox" name="consentimento" value="sim" required="" aria-describedby="f-consent-err"><span>Li o <a class="link" href="privacidade.html">aviso de privacidade</a> e concordo com o uso destes dados para o pré-atendimento.</span></label>
+            <p class="field__error" id="f-consent-err" hidden="">Marque a caixa para seguir com o envio.</p>
+          </fieldset>
+
+          <input type="hidden" name="text" value="">
+          <div class="btn-row pre-form__nav">
+            <button class="btn btn--secondary" type="button" data-pre-back="" hidden="">Voltar</button>
+            <button class="btn btn--primary" type="button" data-pre-next="">Continuar</button>
+            <button class="btn btn--primary" type="submit" data-pre-submit="" hidden="">Enviar pelo WhatsApp</button>
+          </div>
+          <p class="form__status" role="status" data-form-status=""></p>
+          <p class="t-small muted">A equipe lê suas respostas antes de responder pelo WhatsApp.</p>
+        </form>
+
+        <div class="pre-done" id="pre-done" hidden="" tabindex="-1" aria-labelledby="pre-done-h">
+          <h3 id="pre-done-h">Suas respostas estão prontas</h3>
+          <p>Abrimos o WhatsApp da equipe com a mensagem abaixo. Toque em enviar na conversa para que ela chegue até nós.</p>
+          <dl class="pre-done__list" data-pre-summary=""></dl>
+          <div class="btn-row">
+            <a class="btn btn--primary" data-pre-wa="" href="https://wa.me/" target="_blank" rel="noopener">Abrir o WhatsApp</a>
+            <button class="btn btn--secondary" type="button" data-pre-edit="">Alterar respostas</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing g2m" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Pré-atendimento sobre o FGTS</h2>
+        <p>Seis perguntas e o envio pelo WhatsApp, sem CPF e sem documentos.</p>
+      </div>
+      <a class="btn btn--primary btn--xl" href="#pre-atendimento">Fazer o pré-atendimento<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"></path><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"></path></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>Ilara Neves</a>
+          <p class="footer__lede">Advocacia trabalhista</p>
+          <!-- Identificação profissional (número de inscrição na OAB, cidade e estado): entra aqui depois de confirmada. -->
+        </div>
+        <div class="span-2 footer__col"><h3>FGTS</h3><ul><li><a href="#fgts">Os depósitos</a></li><li><a href="#extrato">O extrato</a></li><li><a href="#depositos">Meses sem depósito</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Seu caso</h3><ul><li><a href="#situacoes">Situações</a></li><li><a href="#pre-atendimento">Pré-atendimento</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Contato</h3><ul><li>Pelo WhatsApp, depois do pré-atendimento</li></ul></div>
+        <div class="span-2 footer__col"><h3>Informações</h3><ul><li><a href="privacidade.html">Aviso de privacidade</a></li><li>Conteúdo informativo: cada caso depende de análise individual</li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>© 2026 Ilara Neves Advocacia</span>
+        <div class="socials"></div>
+        <a class="credits" href="credits.html">Fotografias via Wikimedia Commons</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Ações rápidas" data-bar="hidden" inert="">
+  <a class="btn btn--primary" href="#pre-atendimento">Fazer o pré-atendimento</a>
+</nav>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="js/fgts-form.js"></script>
+
+
+</body></html>

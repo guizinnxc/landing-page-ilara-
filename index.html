@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="pt-BR" data-type="service" data-radius="soft" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ilara Neves: orientação sobre depósitos do FGTS</title>
+<meta name="description" content="Saiba quem deposita o FGTS, quanto e até quando, como consultar o extrato no aplicativo e o que observar quando faltam meses. Pré-atendimento pelo WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ilara Neves: orientação sobre depósitos do FGTS">
+<meta property="og:description" content="Como funcionam os depósitos do FGTS e o que observar quando faltam meses no extrato.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/logo-ilara-cobre.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="theme-color" content="#1a0b07">
+<!-- <link rel="canonical" href="https://[domínio do escritório]/fgts/"> quando o domínio for definido -->
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+
+<!-- Consentimento (LGPD): Google Consent Mode começa negado; só muda quando o escritório adotar um banner de
+     consentimento. Depois, o Google Tag Manager, carregado por js/fgts-config.js quando o ID for informado. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', wait_for_update: 500 });
+</script>
+<script src="js/fgts-config.js" defer></script>
+<link rel="preload" as="image" href="img/logo-ilara-creme.svg" type="image/svg+xml" fetchpriority="high">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<!-- start.mjs brand --page service, then the client's own identity (DESIGN.md, from the "IN" monogram): creme ground,
+     marrom 900 ink and dark bands, cobre 600 action, cobre 400 accent on the dark; Playfair Display 500 / Inter. -->
+<style>
+:root {
+  --p-bg: #f7f1ea; --p-surface: #f3e9df; --p-ink: #1a0b07; --p-muted: #6b5348;
+  --p-accent: #8c5230; --p-accent-ink: #f7f1ea; --p-action: #8c5230; --p-action-ink: #f7f1ea;
+  --p-inv-bg: #1a0b07; --p-inv-surface: #2e1b15; --p-inv-ink: #f3e9df; --p-inv-muted: #c4b2a3;
+  --p-inv-accent: #c27a4a; --p-inv-accent-ink: #1a0b07; --p-inv-action: #8c5230; --p-inv-action-ink: #f7f1ea;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-text: "Inter", system-ui, sans-serif;
+  --display-weight: 500;
+  --display-tracking: -0.018em;
+  --display-tracking-xl: -0.025em;
+  --ly-scale: 1.06;
+  --btn-h: 48px;
+  --cobre: #8c5230;
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<!-- page CSS: the pre-form's steps (a visual the kit lacks) and one hairline in copper -->
+<link rel="stylesheet" href="css/fgts.css">
+</head>
+<body>
+<!-- type: service (a law practice: people are hired)
+     identity: the client's own (DESIGN.md, the "IN" monogram), dark hero and footer, light reading sections
+     deal: hero split (re-dealt from photo: its h1 holds 32 characters and the brief's own headline has 44), nav nav-mega,
+     close close-type, footer footer-columns, rhythm dark-band (the brief asks for dark and light sections in turn; dealt
+     surface-pairs keeps the extrato band on the surface), buttons solid, mark dots, grounds none (kind other)
+     palette: the client's own (DESIGN.md) through start.mjs brand: off-white ground, terracotta action, deep brown band
+     type: Playfair Display / Inter (the brief's), weight 400 for headings
+     moments: none since 12/12 (the client asked for a numbered step list and a compact dark band in their place) -->
+
+<header class="nav nav--tone">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Pular para o conteúdo</a>
+    <a class="nav__logo" href="#top"><img class="nav__mono" src="img/logo-ilara-creme.svg" alt="" width="74" height="56">Ilara Neves</a>
+    <nav class="nav__links" aria-label="Principal">
+      <div class="nav__item">
+        <a class="nav__link" href="#fgts">FGTS <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">Entenda o FGTS</p>
+              <a href="#fgts">Os depósitos</a>
+              <a href="#extrato">O extrato</a>
+              <a href="#depositos">Meses sem depósito</a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Seu caso</p>
+              <a href="#situacoes">Situações</a>
+              <a href="#pre-atendimento">Pré-atendimento</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#extrato">Extrato</a></div>
+      <div class="nav__item"><a class="nav__link" href="#depositos">Depósitos</a></div>
+      <div class="nav__item"><a class="nav__link" href="#situacoes">Situações</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#pre-atendimento"><span class="btn__texto">Fazer o pré-atendimento</span><svg class="btn__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7l7 7l-7 7"/></svg></a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--split ground-inverse" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-6">
+        <h1 id="hero-h">Confira se seu FGTS está sendo depositado</h1>
+        <p class="hero__byline">Dra. Ilara Neves, advogada trabalhista</p>
+        <p class="hero__lead">Saiba como funcionam os depósitos e o que observar se faltar algum mês.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="#pre-atendimento"><span class="btn__texto">Fazer o pré-atendimento</span><svg class="btn__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7l7 7l-7 7"/></svg></a><a class="btn btn--secondary" href="#fgts"><span class="btn__texto">Entenda sua situação</span></a></div>
+      </div>
+      <div class="hero__media span-6 start-7">
+        <img src="img/foto/ilara-neves-1066.webp" srcset="img/foto/ilara-neves-480.webp 480w, img/foto/ilara-neves-800.webp 800w, img/foto/ilara-neves-1066.webp 1066w" sizes="(max-width: 1023px) 100vw, 50vw" width="1066" height="1600" alt="Dra. Ilara Neves, advogada trabalhista, sorrindo, de blazer bege sobre colete vermelho" style="--ly-pos: 50% 22%; --ly-pos-phone: 50% 18%" fetchpriority="high" decoding="async" data-source="client" data-subject="Dra. Ilara Neves">
+        <div class="ly-float">
+          <div class="ly-float__row"><span>Advocacia trabalhista</span></div>
+          <div class="ly-float__title">Dra. Ilara Neves</div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section secao-compacta" id="fgts" aria-labelledby="fgts-h">
+    <div class="wrap grid grid--top">
+      <div class="span-6">
+        <div class="section-head">
+          <h2 id="fgts-h">O FGTS e os depósitos mensais</h2>
+          <p>Uma conta em seu nome na Caixa, abastecida pela empresa. O valor não sai do seu salário.</p>
+        </div>
+        <ul class="rows rows--spec">
+          <li><span class="rows__name">Quem deposita</span><span class="rows__value">A empresa</span></li>
+          <li><span class="rows__name">Jovem aprendiz</span><span class="rows__value">2% da remuneração</span></li>
+          <li><span class="rows__name">Prazo</span><span class="rows__value">Até o dia 20 do mês seguinte</span></li>
+          <li><span class="rows__name">Onde conferir</span><span class="rows__value">Extrato do aplicativo FGTS</span></li>
+        </ul>
+        <p class="fgts__more"><a class="link" href="#extrato">Ver como consultar o extrato</a></p>
+      </div>
+      <div class="span-5 start-8 fgts__numero">
+        <p class="fgts__valor">8%</p>
+        <p class="fgts__texto">da remuneração, todo mês, pela empresa</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section secao-compacta" id="extrato" aria-labelledby="extrato-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="extrato-h">Como consultar o extrato do FGTS</h2>
+      </div>
+      <ol class="passos">
+        <li class="passo">
+          <span class="passo__num" aria-hidden="true">01</span>
+          <div class="passo__texto">
+            <h3>Instale o aplicativo FGTS</h3>
+            <p>Gratuito, da Caixa, para Android e iPhone. Entre com o seu CPF.</p>
+          </div>
+        </li>
+        <li class="passo">
+          <span class="passo__num" aria-hidden="true">02</span>
+          <div class="passo__texto">
+            <h3>Escolha a conta do FGTS de cada empresa</h3>
+            <p>Escolha a empresa e abra o extrato dela.</p>
+          </div>
+        </li>
+        <li class="passo">
+          <span class="passo__num" aria-hidden="true">03</span>
+          <div class="passo__texto">
+            <h3>Confira o FGTS mês a mês</h3>
+            <p>Procure um depósito por mês trabalhado e anote os meses em branco.</p>
+          </div>
+        </li>
+      </ol>
+      <div class="passos__fecho">
+        <p>Encontrou meses sem depósito? Envie o print do extrato no pré-atendimento</p>
+        <a class="btn btn--primary" href="#pre-atendimento"><span class="btn__texto">Fazer o pré-atendimento</span><svg class="btn__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7l7 7l-7 7"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section secao-compacta ground-inverse" id="depositos" aria-labelledby="depositos-h">
+    <div class="wrap">
+      <div class="grid grid--top meses">
+        <div class="span-6 meses__texto">
+          <h2 id="depositos-h">Um mês em branco no extrato nem sempre é irregularidade</h2>
+          <p class="meses__apoio">Antes de concluir algo, vale saber por que o mês está vazio. Cada caso depende de análise individual.</p>
+        </div>
+        <div class="span-6 start-7 meses__motivos">
+          <ul class="meses__lista">
+            <li>Depósito lançado depois</li>
+            <li>Contrato suspenso no período</li>
+            <li>Empresa que deixou de depositar</li>
+          </ul>
+        </div>
+      </div>
+      <div class="btn-row meses__acao"><a class="btn btn--primary" href="#pre-atendimento"><span class="btn__texto">Fazer o pré-atendimento</span><svg class="btn__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7l7 7l-7 7"/></svg></a></div>
+    </div>
+  </section>
+
+  <section class="section secao-compacta" id="situacoes" aria-labelledby="situacoes-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="situacoes-h">Situações do FGTS que merecem atenção</h2>
+        <p>Nenhuma delas prova, sozinha, uma irregularidade.</p>
+      </div>
+      <ul class="situacoes">
+        <li><h3>A empresa não deposita</h3><p>O extrato não mostra valor desde a contratação.</p></li>
+        <li><h3>Há meses sem movimentação</h3><p>Alguns meses trabalhados aparecem em branco.</p></li>
+        <li><h3>Os depósitos atrasam</h3><p>Os valores entram depois do dia 20 do mês seguinte.</p></li>
+        <li><h3>Você não sabe consultar o extrato</h3><p>Sem ele, não dá para saber se está tudo em dia.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section secao-compacta ground-surface" id="pre-atendimento" aria-labelledby="pre-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5">
+        <div class="section-head">
+          <h2 id="pre-h">Conte sua situação em seis respostas</h2>
+        </div>
+        <ul class="pre__facts">
+                    <li>Sem CPF e sem documentos</li>
+        </ul>
+        <div class="pre__preview ui" role="img" aria-label="Exemplo da mensagem que chega ao WhatsApp da equipe: a campanha FGTS e as respostas do pré-atendimento, uma por linha">
+          <div class="pre__preview-head"><img data-icon="whatsapp" class="ic ic-40" src="assets/icons/whatsapp.svg" alt="" width="40" height="40"><span><b>Equipe Ilara Neves</b><span>Mensagem do pré-atendimento</span></span></div>
+          <div class="pre__bubble" aria-hidden="true">
+            <p><b>Campanha:</b> FGTS</p>
+            <p><b>Ainda trabalha na empresa:</b> Não, já saí</p>
+            <p><b>Carteira assinada:</b> Sim</p>
+            <p><b>Tempo na empresa:</b> Mais de 2 anos</p>
+            <p><b>Situação:</b> Existem meses sem depósito</p>
+          </div>
+        </div>
+      </div>
+      <div class="span-6 start-7">
+        <!-- O pré-formulário: uma pergunta por etapa (js/fgts-form.js). Sem script, todas as etapas aparecem juntas.
+             O envio abre o WhatsApp da equipe com a mensagem montada; o número fica em js/fgts-config.js. -->
+        <form class="form pre-form" id="pre-form" action="https://wa.me/" method="get" target="_blank" rel="noopener" novalidate data-fix="Falta responder: {n}." aria-describedby="pre-progress-text">
+          <div class="pre-form__progress" hidden>
+            <p class="t-small" id="pre-progress-text" aria-live="polite">Etapa 1 de 6</p>
+            <div class="pre-form__bar" aria-hidden="true"><span></span></div>
+          </div>
+
+          <fieldset class="pre-step" data-step="1">
+            <legend>Você ainda trabalha na empresa?</legend>
+            <label class="pre-opt"><span>Sim, ainda trabalho</span><input type="radio" name="vinculo" value="Sim, ainda trabalho" required aria-describedby="err-vinculo"></label>
+            <label class="pre-opt"><span>Não, já saí</span><input type="radio" name="vinculo" value="Não, já saí" aria-describedby="err-vinculo"></label>
+            <p class="field__error" id="err-vinculo" hidden>Escolha se você ainda trabalha na empresa.</p>
+          </fieldset>
+
+          <fieldset class="pre-step" data-step="2">
+            <legend>Você trabalhava com carteira assinada?</legend>
+            <label class="pre-opt"><span>Sim</span><input type="radio" name="carteira" value="Sim" required aria-describedby="err-carteira"></label>
+            <label class="pre-opt"><span>Não</span><input type="radio" name="carteira" value="Não" aria-describedby="err-carteira"></label>
+            <label class="pre-opt"><span>Não tenho certeza</span><input type="radio" name="carteira" value="Não tenho certeza" aria-describedby="err-carteira"></label>
+            <p class="field__error" id="err-carteira" hidden>Escolha uma das três respostas.</p>
+          </fieldset>
+
+          <fieldset class="pre-step" data-step="3">
+            <legend>Por quanto tempo trabalhou ou trabalha nessa empresa?</legend>
+            <label class="pre-opt"><span>Menos de 6 meses</span><input type="radio" name="tempo" value="Menos de 6 meses" required aria-describedby="err-tempo"></label>
+            <label class="pre-opt"><span>De 6 meses a 1 ano</span><input type="radio" name="tempo" value="De 6 meses a 1 ano" aria-describedby="err-tempo"></label>
+            <label class="pre-opt"><span>De 1 a 2 anos</span><input type="radio" name="tempo" value="De 1 a 2 anos" aria-describedby="err-tempo"></label>
+            <label class="pre-opt"><span>Mais de 2 anos</span><input type="radio" name="tempo" value="Mais de 2 anos" aria-describedby="err-tempo"></label>
+            <p class="field__error" id="err-tempo" hidden>Escolha o tempo mais próximo do seu.</p>
+          </fieldset>
+
+          <fieldset class="pre-step" data-step="4">
+            <legend>Você já consultou seu extrato do FGTS?</legend>
+            <label class="pre-opt"><span>Sim</span><input type="radio" name="extrato" value="Sim" required aria-describedby="err-extrato"></label>
+            <label class="pre-opt"><span>Não</span><input type="radio" name="extrato" value="Não" aria-describedby="err-extrato"></label>
+            <p class="field__error" id="err-extrato" hidden>Escolha se você já consultou o extrato.</p>
+          </fieldset>
+
+          <fieldset class="pre-step" data-step="5">
+            <legend>Qual situação mais se aproxima do seu caso?</legend>
+            <label class="pre-opt"><span>Nunca foram realizados depósitos</span><input type="radio" name="situacao" value="Nunca foram realizados depósitos" required aria-describedby="err-situacao"></label>
+            <label class="pre-opt"><span>Existem meses sem depósito</span><input type="radio" name="situacao" value="Existem meses sem depósito" aria-describedby="err-situacao"></label>
+            <label class="pre-opt"><span>Os depósitos estão atrasados</span><input type="radio" name="situacao" value="Os depósitos estão atrasados" aria-describedby="err-situacao"></label>
+            <label class="pre-opt"><span>Não sei identificar o problema</span><input type="radio" name="situacao" value="Não sei identificar o problema" aria-describedby="err-situacao"></label>
+            <p class="field__error" id="err-situacao" hidden>Escolha a situação mais próxima da sua.</p>
+          </fieldset>
+
+          <fieldset class="pre-step" data-step="6">
+            <legend>Seus dados de contato</legend>
+            <div class="field"><label for="f-nome">Nome completo</label>
+              <input id="f-nome" name="nome" type="text" autocomplete="name" required minlength="3" aria-describedby="f-nome-err">
+              <p class="field__error" id="f-nome-err" hidden>Escreva seu nome completo.</p></div>
+            <div class="field"><label for="f-whats">WhatsApp com DDD</label>
+              <input id="f-whats" name="whatsapp" type="tel" autocomplete="tel-national" inputmode="tel" required aria-describedby="f-whats-err">
+              <p class="field__error" id="f-whats-err" hidden>Escreva o DDD e o número, com 10 ou 11 dígitos.</p></div>
+            <label class="pre-opt pre-consent"><span>Concordo com o uso destes dados para o pré-atendimento, conforme o aviso de privacidade.</span><input type="checkbox" name="consentimento" value="sim" required aria-describedby="f-consent-err"></label>
+            <p class="pre-consent__link"><a class="link" href="privacidade.html" target="_blank" rel="noopener">Ler o aviso de privacidade</a></p>
+            <p class="field__error" id="f-consent-err" hidden>Marque a caixa para seguir com o envio.</p>
+          </fieldset>
+
+          <input type="hidden" name="text" value="">
+          <div class="btn-row pre-form__nav">
+            <button class="btn btn--primary" type="button" data-pre-next hidden><span class="btn__texto">Continuar</span><svg class="btn__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7l7 7l-7 7"/></svg></button>
+            <button class="btn btn--primary" type="submit" data-pre-submit><span class="btn__texto">Enviar pelo WhatsApp</span><svg class="btn__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7l7 7l-7 7"/></svg></button>
+            <button class="btn btn--secondary" type="button" data-pre-back hidden><span class="btn__texto">Voltar</span></button>
+          </div>
+          <p class="form__status" role="status" data-form-status></p>
+                  </form>
+
+        <div class="pre-done" id="pre-done" hidden tabindex="-1" aria-labelledby="pre-done-h">
+          <h3 id="pre-done-h">Suas respostas estão prontas</h3>
+          <p>Abrimos o WhatsApp com a mensagem. Toque em enviar para que ela chegue à equipe.</p>
+          <dl class="pre-done__list" data-pre-summary></dl>
+          <div class="btn-row">
+            <a class="btn btn--primary" data-pre-wa href="https://wa.me/" target="_blank" rel="noopener"><span class="btn__texto">Abrir o WhatsApp</span><svg class="btn__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7l7 7l-7 7"/></svg></a>
+            <button class="btn btn--secondary" type="button" data-pre-edit><span class="btn__texto">Alterar respostas</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing ground-inverse rodape-minimo" id="contact" aria-label="Rodapé">
+  <div class="wrap">
+    <div class="rodape">
+      <div class="rodape__marca">
+        <a class="nav__logo" href="#top"><img class="nav__mono" src="img/logo-ilara-creme.svg" alt="" width="74" height="56">Ilara Neves</a>
+        <p class="footer__lede">Advocacia trabalhista</p>
+        <p class="rodape__aviso">Conteúdo informativo. Cada caso depende de análise individual.</p>
+        <!-- Identificação profissional (número de inscrição na OAB, cidade e estado): entra aqui depois de confirmada. -->
+      </div>
+      <nav class="rodape__links" aria-label="Rodapé">
+        <a href="#fgts">Depósitos</a><a href="#extrato">Extrato</a><a href="#situacoes">Situações</a><a href="#pre-atendimento">Pré-atendimento</a><a href="privacidade.html">Aviso de privacidade</a>
+        <a class="rodape__insta" href="https://www.instagram.com/ilaraneves/" target="_blank" rel="noopener" aria-label="Instagram da Dra. Ilara Neves (abre em outra aba)"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+
+<nav class="actionbar" aria-label="Ações rápidas">
+  <a class="btn btn--primary" href="#pre-atendimento"><span class="btn__texto">Fazer o pré-atendimento</span><svg class="btn__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7l7 7l-7 7"/></svg></a>
+</nav>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="js/fgts-form.js"></script>
+</body>
+</html>

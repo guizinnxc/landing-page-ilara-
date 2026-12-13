@@ -1,0 +1,83 @@
+/* Hallmark · component: button, seal direction, 5 variations · genre: editorial · theme: custom from DESIGN.md (Ilara Neves Advocacia) · states: hover, focus-visible · contrast: pass · v2.0.0 */
+/* critique: one idea, the seal, pushed five ways: as applied now, a wax seal breaking the edge, a medal with a double ring, the monogram as the seal, a stamp with a dashed impression, and a tab where the seal is a flush segment */
+/* answered: every label is creme on marrom (17:1), marrom on creme (17:1) or creme on cobre (5.57:1); icons on cobre 5.57:1, cobre claro on marrom 5.64:1 */
+
+:root {
+  --sv-marrom: #1a0b07; --sv-marrom-800: #2e1b15; --sv-creme: #f7f1ea; --sv-creme-tint: #efe3d5; --sv-creme-press: #e8d9c8;
+  --sv-cobre: #8c5230; --sv-cobre-claro: #c27a4a; --sv-cobre-200: #d9a273;
+  --sv-sans: "Inter", system-ui, sans-serif; --sv-serif: "Playfair Display", Georgia, serif;
+  --sv-dur: 180ms; --sv-ease: cubic-bezier(.16, 1, .3, 1);
+}
+
+/* ---------------------------------------------------------------- the shared button */
+.sv {
+  box-sizing: border-box; position: relative; display: inline-flex; align-items: center; gap: 12px; min-height: 56px;
+  padding: 4px 24px 4px 4px; border: 1px solid var(--sv-marrom); border-radius: 999px;
+  background: var(--sv-marrom); color: var(--sv-creme); font: 600 16px/1.2 var(--sv-sans); white-space: nowrap; text-decoration: none; cursor: pointer;
+  transition: background-color var(--sv-dur) var(--sv-ease), color var(--sv-dur) var(--sv-ease), border-color var(--sv-dur) var(--sv-ease);
+}
+.sv__selo { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 50%; background: var(--sv-cobre); color: var(--sv-creme);
+  transition: background-color var(--sv-dur) var(--sv-ease), color var(--sv-dur) var(--sv-ease); }
+.sv__selo svg { width: 20px; height: 20px; }
+.sv:focus-visible, .sv.is-focus { outline: 2px solid var(--sv-marrom); outline-offset: 3px; transition: none; }
+.escuro .sv:focus-visible, .escuro .sv.is-focus { outline-color: var(--sv-cobre-claro); }
+.sv:hover, .sv.is-hover { background: var(--sv-marrom-800); border-color: var(--sv-marrom-800); }
+.sv:hover .sv__selo, .sv.is-hover .sv__selo { background: var(--sv-cobre-claro); color: var(--sv-marrom); }
+.sv:active { background: var(--sv-marrom); }
+.escuro .sv:active { background: var(--sv-creme-tint); }
+
+/* secondary: the outline alone */
+.sv--sec { background: transparent; color: var(--sv-marrom); }
+.sv--sec .sv__selo { background: transparent; color: var(--sv-cobre); box-shadow: inset 0 0 0 1px var(--sv-cobre); }
+.sv--sec:hover, .sv--sec.is-hover { background: var(--sv-creme-tint); border-color: var(--sv-marrom); }
+.sv--sec:hover .sv__selo, .sv--sec.is-hover .sv__selo { background: var(--sv-cobre); color: var(--sv-creme); }
+
+/* on the marrom: a creme pill */
+.escuro .sv { background: var(--sv-creme); border-color: var(--sv-creme); color: var(--sv-marrom); }
+.escuro .sv:hover, .escuro .sv.is-hover { background: var(--sv-creme-press); border-color: var(--sv-creme-press); }
+.escuro .sv--sec { background: transparent; border-color: var(--sv-cobre-claro); color: var(--sv-creme); }
+.escuro .sv--sec .sv__selo { color: var(--sv-cobre-claro); box-shadow: inset 0 0 0 1px var(--sv-cobre-claro); }
+.escuro .sv--sec:hover, .escuro .sv--sec.is-hover { background: var(--sv-marrom-800); }
+
+/* ================================================================ 2. Lacre: the seal breaks the pill's edge, like wax on a letter */
+.sv--lacre { min-height: 52px; margin-left: 12px; padding-left: 56px; }
+.sv--lacre .sv__selo { position: absolute; left: -12px; top: 50%; width: 60px; height: 60px; transform: translateY(-50%); box-shadow: inset 0 0 0 4px var(--sv-cobre), inset 0 0 0 5px var(--sv-cobre-200); }
+.sv--lacre:hover .sv__selo, .sv--lacre.is-hover .sv__selo { box-shadow: inset 0 0 0 4px var(--sv-cobre-claro), inset 0 0 0 5px var(--sv-marrom); }
+.sv--lacre.sv--sec .sv__selo { background: var(--sv-creme); box-shadow: inset 0 0 0 1px var(--sv-cobre), inset 0 0 0 4px var(--sv-creme), inset 0 0 0 5px var(--sv-cobre); }
+.escuro .sv--lacre.sv--sec .sv__selo { background: var(--sv-marrom); box-shadow: inset 0 0 0 1px var(--sv-cobre-claro), inset 0 0 0 4px var(--sv-marrom), inset 0 0 0 5px var(--sv-cobre-claro); }
+
+/* ================================================================ 3. Medalha: a double ring round the seal, the I's double hairline made round */
+.sv--medalha .sv__selo { width: 40px; height: 40px; margin: 4px; box-shadow: 0 0 0 3px var(--sv-marrom), 0 0 0 4px var(--sv-cobre-claro); }
+.sv--medalha:hover .sv__selo, .sv--medalha.is-hover .sv__selo { box-shadow: 0 0 0 3px var(--sv-marrom-800), 0 0 0 4px var(--sv-cobre-200); }
+.sv--medalha.sv--sec .sv__selo { box-shadow: inset 0 0 0 1px var(--sv-cobre), 0 0 0 3px var(--sv-creme), 0 0 0 4px var(--sv-cobre); }
+.escuro .sv--medalha .sv__selo { box-shadow: 0 0 0 3px var(--sv-creme), 0 0 0 4px var(--sv-cobre); }
+.escuro .sv--medalha.sv--sec .sv__selo { box-shadow: inset 0 0 0 1px var(--sv-cobre-claro), 0 0 0 3px var(--sv-marrom), 0 0 0 4px var(--sv-cobre-claro); }
+
+/* ================================================================ 4. Assinatura: the monogram is the seal, the words in the display serif, the WhatsApp mark last */
+.sv--assinatura { font: 500 17px/1.2 var(--sv-serif); padding-right: 20px; }
+.sv--assinatura .sv__selo img { width: 30px; height: auto; }
+.sv--assinatura .sv__fim { width: 18px; height: 18px; color: var(--sv-cobre-claro); margin-left: 4px; }
+.sv--assinatura.sv--sec .sv__fim { color: var(--sv-cobre); }
+.escuro .sv--assinatura .sv__fim { color: var(--sv-cobre); }
+.escuro .sv--assinatura.sv--sec .sv__fim { color: var(--sv-cobre-claro); }
+
+/* ================================================================ 5. Carimbo: a stamp, the seal pressed with a dashed ring and a softer square pill */
+.sv--carimbo { border-radius: 14px; }
+.sv--carimbo .sv__selo { border-radius: 10px; box-shadow: inset 0 0 0 4px var(--sv-cobre); outline: 1px dashed var(--sv-cobre-200); outline-offset: -8px; }
+.sv--carimbo:hover .sv__selo, .sv--carimbo.is-hover .sv__selo { box-shadow: inset 0 0 0 4px var(--sv-cobre-claro); outline-color: var(--sv-marrom); }
+.sv--carimbo.sv--sec .sv__selo { outline-color: var(--sv-cobre); }
+.escuro .sv--carimbo.sv--sec .sv__selo { outline-color: var(--sv-cobre-claro); }
+
+/* ================================================================ 6. Etiqueta: the seal as a flush copper tab at the left, a hairline between tab and words */
+.sv--etiqueta { padding: 0 24px 0 0; gap: 16px; overflow: hidden; border-radius: 999px; }
+.sv--etiqueta .sv__selo { width: 60px; height: 56px; border-radius: 0; border-right: 1px solid var(--sv-cobre-200); }
+.sv--etiqueta.sv--sec .sv__selo { border-right-color: var(--sv-cobre); }
+.escuro .sv--etiqueta .sv__selo { border-right-color: var(--sv-marrom); }
+.escuro .sv--etiqueta.sv--sec .sv__selo { border-right-color: var(--sv-cobre-claro); }
+
+@media (prefers-reduced-motion: reduce) { .sv, .sv__selo { transition: none; } }
+
+/* hover fixes: the impression and the monogram stay visible on the secondary */
+.sv--lacre.sv--sec:hover .sv__selo, .sv--lacre.sv--sec.is-hover .sv__selo { background: var(--sv-cobre); color: var(--sv-creme); box-shadow: inset 0 0 0 4px var(--sv-cobre), inset 0 0 0 5px var(--sv-cobre-200); }
+.sv--assinatura.sv--sec:hover .sv__selo, .sv--assinatura.sv--sec.is-hover .sv__selo { background: transparent; box-shadow: inset 0 0 0 2px var(--sv-cobre); }
+.escuro .sv--assinatura.sv--sec:hover .sv__selo, .escuro .sv--assinatura.sv--sec.is-hover .sv__selo { box-shadow: inset 0 0 0 2px var(--sv-cobre-claro); }
